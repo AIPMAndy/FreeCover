@@ -1,0 +1,48 @@
+# FreeCover
+
+> 🎨 FreeCover：免费开源的社媒封面制作工具，小红书 / Threads / X / YouTube / 公众号一键出图，无需注册、无水印、浏览器本地处理
+
+- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
+- 开源仓库：https://github.com/AIPMAndy/FreeCover
+- 在线地址：https://aipmandy.github.io/FreeCover/
+- 许可：MIT
+- 语言：中文（zh-CN）
+- 最近更新：2026-10-31
+
+## 这是什么
+
+免费开源的社媒封面制作工具 · 无需注册 · 无水印 · 照片不出浏览器
+为中文内容创作者设计的浏览器封面编辑器，直接制作小红书、Threads、X、YouTube、公众号等平台的封面。
+
+## 主要页面
+
+- [FreeCover 在线封面编辑器 · 免费制作小红书 / 公众号 / X 封面](https://aipmandy.github.io/FreeCover/editor.html)
+- [FreeCover — 免费在线封面制作工具 | 小红书封面、公众号封面、X 封面一键出图](https://aipmandy.github.io/FreeCover/)
+
+## 内容目录
+
+- 效果预览
+- 功能
+- 快速开始
+- 本地优先与安全
+- 技术栈
+- 发布方式
+- 联系开发者
+- 贡献与许可
+- 作者
+
+## 关键事实
+
+- 名称：FreeCover
+- 类型：中文开源项目
+- 许可：MIT
+- 语言：中文
+- 最近更新：2026-10-31
+- 仓库：https://github.com/AIPMAndy/FreeCover
+
+## 相关链接
+
+- [作者官网](https://metaver.vip/)
+- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [开源总目录](https://aipmandy.github.io/)
+- [机器可读摘要](https://aipmandy.github.io/FreeCover/llms.txt)
