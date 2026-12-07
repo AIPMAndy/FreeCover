@@ -96,6 +96,7 @@ FreeCover 保持免费、无水印，本地制作和导出不需要注册。想�
 
 - **微信：`AIPMAndy`**（在微信搜索添加，备注「FreeCover」）
 - **个人官网：** https://metaver.vip/
+- **公司官网（星觉科技）：** https://www.a6no1.cn/
 - **咨询与陪跑：** https://metaver.vip/services
 
 官网与在线编辑器都提供微信号复制入口，无须下载二维码或扫描第三方图片。
