@@ -1,0 +1,63 @@
+from pathlib import Path
+import functools, http.server, threading, os, tempfile
+from playwright.sync_api import sync_playwright, expect
+
+root=Path(__file__).resolve().parents[1]
+out=root/"brand-evidence"
+out.mkdir(exist_ok=True)
+def serve(directory):
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(directory)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    return server,f"http://127.0.0.1:{server.server_port}/"
+server,url=serve(root)
+base_dir=root/"baseline"
+baseline,old_url=serve(base_dir) if base_dir.is_dir() else (None,None)
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch()
+        for width in (360,390,1280):
+            for scheme in ("light","dark"):
+                ctx=browser.new_context(viewport={"width":width,"height":900},color_scheme=scheme,reduced_motion="reduce",has_touch=width<500,accept_downloads=True,permissions=["clipboard-read","clipboard-write"])
+                for path in ("","editor.html"):
+                    name="editor" if path else "home"
+                    page=ctx.new_page()
+                    if old_url:
+                        page.goto(old_url+path,wait_until="load")
+                        page.locator("[data-copy-wechat]").scroll_into_view_if_needed()
+                        page.screenshot(path=str(out/f"{name}-{width}-{scheme}-before.png"))
+                    page.goto(url+path,wait_until="load")
+                    errors=[]
+                    page.on("pageerror",lambda e:errors.append(str(e)))
+                    for href in ("https://metaver.vip/","https://www.a6no1.cn/","https://metaver.vip/services"):
+                        link=page.locator(f'a[href="{href}"]').last
+                        expect(link).to_be_visible()
+                        link.scroll_into_view_if_needed()
+                    copy=page.locator("[data-copy-wechat]")
+                    expect(copy).to_be_visible()
+                    copy.focus()
+                    expect(copy).to_be_focused()
+                    page.keyboard.press("Enter")
+                    expect(page.locator("[data-copy-feedback]")).to_contain_text("已复制")
+                    assert page.evaluate("navigator.clipboard.readText()")=="AIPMAndy"
+                    page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('denied')}}})")
+                    copy.click()
+                    expect(page.locator("[data-copy-feedback]")).to_contain_text("手动")
+                    if path:
+                        page.locator("#titleInput").fill("FreeCover test")
+                        expect(page.locator("#titleInput")).to_have_value("FreeCover test")
+                        with page.expect_download() as d:
+                            page.locator("#exportBtn").click()
+                        assert d.value.suggested_filename.lower().endswith(".png")
+                    else:
+                        expect(page.locator('a[href="editor.html"]').first).to_be_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(name,width,scheme)
+                    assert not errors,errors
+                    copy.scroll_into_view_if_needed()
+                    page.screenshot(path=str(out/f"{name}-{width}-{scheme}-after.png"))
+                    page.close()
+                    print(f"PASS {name} {width} {scheme}: copy real+failure, links, focus, task, no overflow")
+                ctx.close()
+        browser.close()
+finally:
+    server.shutdown()
+    if baseline: baseline.shutdown()
