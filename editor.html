@@ -33,6 +33,13 @@
 .fc-personal-link:hover{border-color:#6d9e7f;color:#164f32}
 .fc-copy-status{display:block;min-height:16px;font-size:12px;color:#3a7951;margin-top:9px;line-height:1.4}
 .fc-copy-btn:focus-visible,.fc-personal-link:focus-visible{outline:2px solid #7bac8b;outline-offset:2px}
+
+/* Only editor chrome changes; canvas rendering and cover template colors remain intact. */
+.fc-author-contact{background:#f5f5f7;border-color:#dddfe2}.fc-author-title{color:#1d1d1f}.fc-author-intro,.fc-author-kicker{color:#56585b}.fc-copy-btn,.fc-personal-link{min-height:44px}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#171819;--card:#232527;--ink:#f5f5f7;--muted:#b9c0bb;--line:#414544;--green:#a7d9b4;--green2:#24382b}
+.topbar,.side-panel,.inspector{background:var(--card)}.stage-panel{background:#161817}.ghost-btn,.outline-btn,.platform-btn,.scale-pill{background:#292c2a;color:var(--ink);border-color:var(--line)}.ghost-btn:hover,.outline-btn:hover{background:#343835}.platform-btn[aria-pressed=true]{background:#293e30}.platform-btn small,.template-btn,.subtle,.stage-bottom,.input-field>label span,.photo-controls output,.range-group output,.switch-line{color:var(--muted)}.template-btn[aria-pressed=true],.soft-link,.overline,.step{color:#a7d9b4}.upload-tile{background:#252e28;border-color:#677b6d}.upload-tile:hover,.upload-tile.dragover{background:#303f34}.upload-tile small{color:var(--muted)}.input-field input:not([type=checkbox]),.input-field textarea{background:#191c1a;color:var(--ink);border-color:var(--line)}.privacy-note{background:#25352a}.privacy-note p,.privacy-note span{color:#b9d5c1}.text-btn{color:#ffb3a4}.fc-author-contact{background:#292b2d;border-color:#484b4e}.fc-author-title{color:#f5f5f7}.fc-author-kicker,.fc-author-intro{color:#c6c8cb}.fc-personal-link{background:#343836;color:#d7eedc;border-color:#58665d}.fc-copy-status{color:#a7d9b4}
+}
 </style>
 <script type="module">/** FreeCover pure rendering helpers. No runtime dependencies. */
 const PRESETS = Object.freeze([
@@ -362,7 +369,7 @@ window.__freecover={getState:()=>({...state,photoData:state.photoData?'[image om
    <div class="fc-author-title">免费做封面，也欢迎交流。</div>
    <p class="fc-author-intro">工具始终免费使用。有关 AI 创作与个人 IP 的问题，可以联系开发者。</p>
    <div class="fc-author-wechat">微信：<span id="fc-author-wechat-id">AIPMAndy</span></div>
-   <div class="fc-author-actions"><button class="fc-copy-btn" data-copy-wechat type="button" aria-describedby="fc-author-wechat-id">复制微信号</button><a class="fc-personal-link" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 metaver.vip ↗</a></div>
+   <div class="fc-author-actions"><button class="fc-copy-btn" data-copy-wechat type="button" aria-describedby="fc-author-wechat-id">复制微信号</button><a class="fc-personal-link" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 metaver.vip ↗</a><a class="fc-personal-link" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网 ↗</a></div>
    <span class="fc-copy-status" role="status" aria-live="polite" data-copy-feedback></span>
   </div><a class="soft-link" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">想把内容做成持续增长的个人 IP？了解 AI+IP 陪跑 ↗</a></div>
  </aside>

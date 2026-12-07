@@ -10,6 +10,8 @@ test('both public pages expose the verified WeChat and personal homepage', () =>
   for (const [name, content] of [['homepage', homepage], ['editor', editor]]) {
     assert.match(content, /AIPMAndy/, name + ': WeChat ID');
     assert.match(content, /https:\/\/metaver\.vip\//, name + ': personal website');
+    assert.match(content, /href="https:\/\/www\.a6no1\.cn\/"/, name + ': company website link');
+    assert.match(content, /href="https:\/\/metaver\.vip\/services"/, name + ': service link');
     assert.match(content, /data-copy-wechat/, name + ': copy button');
     assert.match(content, /aria-live="polite"/, name + ': accessible feedback');
     assert.match(content, /navigator\.clipboard\.writeText/, name + ': Clipboard API');
