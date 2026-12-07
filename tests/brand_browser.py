@@ -1,5 +1,5 @@
 from pathlib import Path
-import functools, http.server, threading, os, tempfile
+import functools, http.server, threading
 from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parents[1]
@@ -21,13 +21,14 @@ try:
                 for path in ("","editor.html"):
                     name="editor" if path else "home"
                     page=ctx.new_page()
+                    errors=[]
+                    page.on("pageerror",lambda e:errors.append(str(e)))
                     if old_url:
                         page.goto(old_url+path,wait_until="load")
                         page.locator("[data-copy-wechat]").scroll_into_view_if_needed()
                         page.screenshot(path=str(out/f"{name}-{width}-{scheme}-before.png"))
+                    errors.clear()
                     page.goto(url+path,wait_until="load")
-                    errors=[]
-                    page.on("pageerror",lambda e:errors.append(str(e)))
                     for href in ("https://metaver.vip/","https://www.a6no1.cn/","https://metaver.vip/services"):
                         link=page.locator(f'a[href="{href}"]').last
                         expect(link).to_be_visible()
@@ -54,6 +55,9 @@ try:
                     assert not errors,errors
                     copy.scroll_into_view_if_needed()
                     page.screenshot(path=str(out/f"{name}-{width}-{scheme}-after.png"))
+                    company=page.locator('a[href="https://www.a6no1.cn/"]').last
+                    company.scroll_into_view_if_needed()
+                    page.screenshot(path=str(out/f"{name}-{width}-{scheme}-company.png"))
                     page.close()
                     print(f"PASS {name} {width} {scheme}: copy real+failure, links, focus, task, no overflow")
                 ctx.close()
