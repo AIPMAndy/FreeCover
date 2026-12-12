@@ -32,7 +32,7 @@ try:
         browser=p.chromium.launch()
         for width in (360,390,1280):
             for scheme in ("light","dark"):
-                ctx=browser.new_context(viewport={"width":width,"height":900},color_scheme=scheme,reduced_motion="reduce",has_touch=width<500,accept_downloads=True,permissions=["clipboard-read","clipboard-write"])
+                ctx=browser.new_context(locale="zh-CN",viewport={"width":width,"height":900},color_scheme=scheme,reduced_motion="reduce",has_touch=width<500,accept_downloads=True,permissions=["clipboard-read","clipboard-write"])
                 for path in ("","editor.html"):
                     name="editor" if path else "home"
                     page=ctx.new_page()
@@ -47,7 +47,7 @@ try:
                     page.goto((live or url)+path,wait_until="load")
                     if scheme=="dark": assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "dark"
                     page.screenshot(path=str(out/f"{name}-{width}-{scheme}-first.png"))
-                    for href in ("https://metaver.vip/","https://www.a6no1.cn/","https://metaver.vip/services"):
+                    for href in ("https://x.com/AIPMAndy","https://metaver.vip/","https://www.a6no1.cn/","https://metaver.vip/services"):
                         link=page.locator(f'a[href="{href}"]').last
                         expect(link).to_be_visible()
                         link.scroll_into_view_if_needed()
@@ -82,6 +82,22 @@ try:
                     page.close()
                     print(f"PASS {name} {width} {scheme}: copy real+failure, links, focus, task, no overflow")
                 ctx.close()
+        # Start without saved preferences and verify the English gallery-to-export path.
+        ctx=browser.new_context(locale="en-US",viewport={"width":320,"height":720},accept_downloads=True)
+        page=ctx.new_page()
+        page.goto(live or url,wait_until="load")
+        expect(page.locator("html")).to_have_attribute("lang","en")
+        expect(page.locator("h1")).to_have_text("Start with a cover.")
+        page.locator("a.poster").first.press("Enter")
+        expect(page.locator("h1")).to_have_text("Cover editor")
+        button=page.get_by_role("button",name="Save PNG",exact=True)
+        expect(button).to_be_in_viewport()
+        with page.expect_download() as event:
+            button.press("Enter")
+        with event.value.path().open("rb") as png:
+            assert png.read(8)==b"\x89PNG\r\n\x1a\n"
+        ctx.close()
+        print("PASS en-US 320: gallery to editor and PNG download via Enter")
         browser.close()
     if live: verify_live()
 finally:
