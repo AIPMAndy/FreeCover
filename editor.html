@@ -219,6 +219,48 @@ input[type=checkbox]{width:17px;height:17px}
 }
 @media(max-height:550px) and (max-width:780px){.canvas-column{position:static}}
 
+
+/* The result stays outside the exported canvas. */
+#nextStep,#incoming,#workBrief{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.5;min-width:0}
+#incoming,#nextStep{padding:14px 16px;margin:14px 0;scroll-margin-block:20px 98px}
+#incoming{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+#incoming strong{flex:1 1 160px}
+#nextStep .outcome{display:grid;gap:4px}
+#resultTitle{font-size:17px;letter-spacing:-.02em;text-wrap:balance}
+#resultDetail,#briefIntro,.briefTerms{font-size:14px;line-height:1.6;text-wrap:pretty;color:var(--ink);opacity:.84}
+.outActions{display:flex;align-items:center;gap:3px 16px;flex-wrap:wrap;margin-top:10px}
+.outActions button,.outActions a,#acceptRecipe{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:43px;font-weight:600;color:var(--ink);font-size:14px}
+#shareRecipe,#acceptRecipe,#copyBrief{background:var(--flow);color:var(--flowText);padding:0 13px;border-radius:var(--flowRadius,8px)}
+#shareRecipe:hover,#acceptRecipe:hover,#copyBrief:enabled:hover{box-shadow:inset 0 0 0 2px currentColor}
+#openBrief:hover{text-decoration:underline;text-underline-offset:4px}
+#dismissRecipe,#closeBrief{min-width:40px;min-height:40px;font-size:22px;color:var(--ink);border-radius:50%;line-height:1}
+#linkNotice:not(:empty),#briefStatus:not(:empty){margin-top:9px;overflow-wrap:anywhere}
+#workBrief{padding:18px 22px 24px;max-height:90vh;max-height:90dvh;width:min(490px,94vw);margin:auto;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 20px 80px #0002}
+#workBrief::backdrop{background:#10182099}
+.briefHead,.briefPair{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.briefHead b{font-size:13px;letter-spacing:.02em}
+#briefTitle{font-size:24px;letter-spacing:-.025em;line-height:1.25;margin:12px 0 8px;text-wrap:balance}
+#workBrief p{margin:12px 0}
+#workBrief label{display:grid;gap:5px;min-width:0;flex:1;font-weight:600;font-size:14px;margin-top:10px}
+#workBrief select,#draft,#linkText{min-width:0;max-width:100%;width:100%;min-height:44px;color:var(--ink);background:var(--page);border-radius:8px;border:1px solid var(--line);padding:9px 10px;font:inherit;font-weight:400}
+#draft,#linkText{margin-top:12px;resize:vertical}
+#workBrief .briefTerms{font-size:13px}
+#workBrief #consultLink{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){
+ #workBrief{padding:12px 16px max(18px,env(safe-area-inset-bottom))}
+ #workBrief select,#workBrief textarea,#linkText{font-size:16px}
+ .briefPair{flex-wrap:wrap;gap:0 10px}
+ .briefPair label{flex-basis:160px!important}
+ #incoming,#nextStep{padding:12px}
+ .outActions{gap:4px 13px}
+}
+
+:root{--flow:#ba351b;--flowText:white}
+#nextStep{border-top:3px solid var(--red);background:var(--tint)}
+#nextStep #resultTitle{font-variant-numeric:tabular-nums}
+#editTitle{font:600 13px/1.2 system-ui,sans-serif;color:var(--red);min-height:36px;margin:-7px 0;border-bottom:1px solid transparent}
+#editTitle:hover{text-decoration:underline}
+@media(max-width:600px){#nextStep{scroll-margin-top:46svh}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy/AIPMAndy","https://x.com/AIPMAndy"],"jobTitle":"AI 产品与内容创作者"},{"@type":"WebSite","@id":"https://aipmandy.github.io/FreeCover/#website","name":"FreeCover 在线封面编辑器 · 免费制作小红书 / 公众号 / X 封面","url":"https://aipmandy.github.io/FreeCover/","inLanguage":["zh-CN","en"],"publisher":{"@id":"https://metaver.vip/#person"}},{"@type":"WebPage","@id":"https://aipmandy.github.io/FreeCover/editor.html#webpage","name":"FreeCover 在线封面编辑器 · 免费制作小红书 / 公众号 / X 封面","url":"https://aipmandy.github.io/FreeCover/editor.html","description":"FreeCover - 免费开源的社交媒体封面设计工具。小红书、Threads、公众号、X、YouTube 一键切换尺寸。无需登录，图片在本地处理。","inLanguage":["zh-CN","en"],"isPartOf":{"@id":"https://aipmandy.github.io/FreeCover/#website"},"author":{"@id":"https://metaver.vip/#person"}}]}</script><link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeCover/llms.txt" title="llms.txt">
 <meta name="twitter:description" content="设计小红书、公众号、Threads、X 等平台封面。更换主题和照片，在本机保存设计稿并导出高清 PNG。" data-en-content="Design social covers with live typography, photo cropping and nine themes. Save editable projects and download full-resolution PNGs locally.">
@@ -245,11 +287,25 @@ input[type=checkbox]{width:17px;height:17px}
   <div id="stageBody">
    <div class="sheet"><canvas id="coverCanvas" role="img" tabindex="0"></canvas></div>
   </div>
-  <div class="board-bottom"><span id="stageScale"></span><span data-en="On-device editing">仅在本机编辑</span><span id="statusText" role="status"></span></div>
+  <div class="board-bottom"><span id="stageScale"></span><button type="button" id="editTitle"><span data-en="Edit title">改标题</span> ↗</button><span id="statusText" role="status"></span></div>
  </div>
  <aside id="inspector">
+  <div id="incoming" hidden>
+  <strong id="incomingInfo"></strong>
+  <button type="button" id="acceptRecipe"><span data-en="Edit the title">改成我的标题</span></button>
+  <button type="button" id="dismissRecipe" aria-label="关闭提示" data-en-label="Dismiss">×</button>
+ </div>
+  <section id="nextStep" aria-label="成品与分享" data-en-label="Result and sharing" hidden>
+  <div class="outcome" role="status"><strong id="resultTitle"></strong><span id="resultDetail"></span></div>
+  <div class="outActions">
+   <button type="button" id="shareRecipe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="17" height="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14l4-4m-6 1-2 2a4 4 0 0 0 5.65 5.65l2.5-2.5M16 13l2-2a4 4 0 0 0-5.65-5.65l-2.5 2.5"/></svg><span data-en="Copy template link">复制模板链接</span></button>
+   <button type="button" id="openBrief" aria-haspopup="dialog"><span data-en="Creator coaching">咨询个人品牌</span> <span aria-hidden="true">↗</span></button>
+  </div>
+  <div id="linkNotice" role="status"></div>
+  <input readonly hidden id="linkText" aria-label="手动复制分享链接" data-en-label="Copy the shared link manually">
+ </section>
   <div class="section-head"><h1><span data-en="Cover editor">封面编辑器</span></h1><a href="./#works"><span data-en="Gallery">模板库</span> ↗</a></div>
-  <div class="section-head"><h2><span data-en="Choose a theme">选择主题</span></h2><small><span data-en="9 free themes">9 款 · 免费</span></small></div>
+  <div class="section-head"><h2><span data-en="Choose a theme">选择主题</span></h2><small><span data-en="9 free · on device">9 款免费 · 本机编辑</span></small></div>
   <div id="templates" role="group" aria-label="主题" data-en-label="Themes"></div>
   <nav id="panels" aria-label="编辑控件" data-en-label="Editing tools"><button aria-pressed="false" aria-controls="copyPanel" data-panel="copyPanel" data-en="Text">文字</button><button aria-pressed="false" aria-controls="sizePanel" data-panel="sizePanel" data-en="Size">尺寸</button><button aria-pressed="false" aria-controls="photoPanel" data-panel="photoPanel" data-en="Photo">照片</button><button aria-pressed="false" aria-controls="projectPanel" data-panel="projectPanel" data-en="Project">设计稿</button></nav>
   <section id="copyPanel">
@@ -282,6 +338,23 @@ input[type=checkbox]{width:17px;height:17px}
   </section>
  </aside>
 </main>
+<dialog id="workBrief" aria-labelledby="briefTitle" aria-describedby="briefIntro">
+ <div class="briefHead"><b>FreeCover · Andy</b><button type="button" id="closeBrief" aria-label="关闭" data-en-label="Close" autofocus>×</button></div>
+ <h2 id="briefTitle"><span data-en="Build a consistent series">把一张封面做成系列</span></h2>
+ <p id="briefIntro"><span data-en="Creator coaching with Andy covers positioning, series ideas and a repeatable publishing plan.">适合持续更新的创作者。和 Andy 梳理账号定位、栏目选题与发布节奏，形成可复用的内容计划。</span></p>
+ <label><span data-en="What do you need?">想解决的问题</span><select id="briefGoal" required><option value="" data-en="Select one">请选择</option><option value="1" data-en="creator positioning">个人品牌定位</option><option value="2" data-en="a recurring series and cover plan">系列选题和封面规划</option><option value="3" data-en="publishing and review">发布与复盘</option></select></label>
+ <div class="briefPair">
+ <label><span data-en="Publishing volume">发布量</span><select id="briefScale" required><option value="" data-en="Select one">请选择</option><option value="1" data-en="1–3 posts per week">每周发布 1–3 次</option><option value="2" data-en="4–10 posts per week">每周发布 4–10 次</option><option value="3" data-en="over 10 posts per week">每周发布超过 10 次</option><option value="4" data-en="preparing to launch">准备开始发布</option></select></label>
+ <label><span data-en="Target start">希望何时开始</span><select id="briefWhen" required><option value="" data-en="Select one">请选择</option><option value="1" data-en="this week">本周</option><option value="2" data-en="this month">本月</option><option value="3" data-en="within three months">三个月内</option></select></label>
+ </div>
+ <textarea id="draft" readonly rows="4" aria-label="咨询需求草稿" data-en-label="Consultation draft" hidden></textarea>
+ <p class="briefTerms"><span data-en="Drafted on this device. Nothing is sent automatically. Scope and fees are agreed separately.">本机生成草稿，不会自动发送。服务范围和费用沟通后确认。</span></p>
+ <div class="outActions">
+ <button type="button" id="copyBrief" disabled><span data-en="Copy brief">复制咨询需求</span></button>
+ <a id="consultLink" href="https://metaver.vip/services#consult" target="_blank" rel="noopener noreferrer"><span data-en="Contact Andy">到官网咨询</span> ↗</a>
+ </div>
+ <div id="briefStatus" role="status"></div>
+</dialog>
 <footer class="credits shell" id="contact">
   <div class="fc-author-contact">
     <div class="byline"><b>FreeCover</b> <span data-en="by Andy">由 Andy 制作</span></div>
@@ -637,11 +710,13 @@ function drawCover(canvas,state,img=null){
  const top=titleTop+(wide?0:Math.max(0,(titleAreaHeight-layout.height)*.24));
  let y=top;
  for(const line of layout.lines){ctx.fillText(line,left,y,titleWidth);y+=layout.size*1.19;}
+ let clippedSubtitle=false;
  if(s.subtitle){
   ctx.font=`500 ${body}px ${fontFamily(t)}`;ctx.fillStyle=fg;ctx.globalAlpha=.83;
-  const sl=wrapLines(ctx,s.subtitle,titleWidth,wide?2:3).lines;
+  const sub=wrapLines(ctx,s.subtitle,titleWidth,wide?2:3);
+  clippedSubtitle=sub.overflow;
   let sy=Math.min(y+Math.max(14,min*.04),h-pad*2.25);
-  for(const line of sl){if(sy+body>h-pad*1.35)break;ctx.fillText(line,left,sy,titleWidth);sy+=body*1.52;}
+  for(const line of sub.lines){if(sy+body>h-pad*1.35){clippedSubtitle=true;break;}ctx.fillText(line,left,sy,titleWidth);sy+=body*1.52;}
   ctx.globalAlpha=1;
  }
  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
@@ -651,7 +726,7 @@ function drawCover(canvas,state,img=null){
   ctx.font=`600 ${small*.89}px ${fontFamily(t)}`;ctx.fillStyle=fg;ctx.fillText(s.brand,left,by,avail*.7);
   // User signature is optional. No FreeCover watermark is embedded in exports.
  }
- ctx.restore();return {width:p.w,height:p.h,titleOverflow:layout.overflow,theme:t.id};
+ ctx.restore();return {width:p.w,height:p.h,titleOverflow:layout.overflow||clippedSubtitle,theme:t.id};
 }
 
 /**
@@ -744,7 +819,7 @@ function render(){if(pending)return;pending=true;requestAnimationFrame(()=>{pend
  const canvas=$('coverCanvas');const result=drawCover(canvas,state,photo);const stage=$('stageBody');const maxW=stage.clientWidth-18,maxH=stage.clientHeight-12;
  const ratio=Math.min(maxW/result.width,maxH/result.height,1);
  if(Number.isFinite(ratio)&&ratio>0){canvas.style.width=Math.round(result.width*ratio)+'px';canvas.style.height=Math.round(result.height*ratio)+'px';$('stageScale').textContent=Math.round(ratio*100)+'%';}
- $('statusText').textContent=result.titleOverflow?tx('标题较长，建议精简文字','Shorten the title or subtitle'):tx('预览就绪 · ','Ready · ')+result.width+' × '+result.height;
+ $('statusText').textContent=result.titleOverflow?tx('请精简主标题或副标题','Shorten the title or subtitle'):tx('预览就绪 · ','Ready · ')+result.width+' × '+result.height;
  }catch(e){console.error(e);$('statusText').textContent=tx('预览失败，请检查图片','Check the image');}});}
 /** Decode candidates before replacing the current design; corrupt images are non-destructive. */
 async function setPhotoData(dataUrl, expectedRequest=null){
@@ -805,7 +880,7 @@ function bindInputs(){for(const [id,key] of [['eyebrowInput','eyebrow'],['titleI
   state.photoX=next.x;state.photoY=next.y;commit();render();
  });
  $('undoBtn').addEventListener('click',()=>navigate(-1));$('redoBtn').addEventListener('click',()=>navigate(1));
- document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){if(e.target.closest?.('input,textarea,[contenteditable]'))return;e.preventDefault();navigate(e.shiftKey?1:-1);}});
+ document.addEventListener('keydown',e=>{if($('workBrief').open)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){if(e.target.closest?.('input,textarea,[contenteditable]'))return;e.preventDefault();navigate(e.shiftKey?1:-1);}});
  $('resetBtn').addEventListener('click',async()=>{state=getDefaultState();await setPhotoData(null);commit();buttons();sync();notify(tx('已恢复初始设计','Original design restored'));});
  $('exportBtn').addEventListener('click',exportPng);
  $('saveProjectBtn').addEventListener('click',saveProject);
@@ -819,8 +894,8 @@ async function navigate(delta){
  state=normalizeState(target);buttons();sync();
 }
 function blobDownload(blob,filename){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);}
-function exportPng(){try{const exportPreset=state.preset;const canvas=document.createElement('canvas');const r=drawCover(canvas,state,photo);if(r.titleOverflow){notify(tx('标题过长，请精简后再导出','Shorten the title or subtitle before exporting.'),true);return;}
- canvas.toBlob(blob=>{if(!blob){notify(tx('导出失败，请更换浏览器或图片','Export failed. Try a different browser or photo.'),true);return;}blobDownload(blob,`FreeCover-${exportPreset}-${r.width}x${r.height}.png`);notify(tx('已导出 ','Exported ')+r.width+' × '+r.height+tx(' 高清 PNG',' PNG'));},'image/png');}catch(e){console.error(e);notify(tx('导出失败，请检查浏览器内存','Export failed. Check available memory.'),true);}}
+function exportPng(){try{const exportPreset=state.preset,exportTheme=state.theme;const canvas=document.createElement('canvas');const r=drawCover(canvas,state,photo);if(r.titleOverflow){notify(tx('主标题或副标题超出版面，请精简后导出','Shorten the title or subtitle before exporting.'),true);return;}
+ canvas.toBlob(blob=>{if(!blob){notify(tx('导出失败，请更换浏览器或图片','Export failed. Try a different browser or photo.'),true);return;}blobDownload(blob,`FreeCover-${exportPreset}-${r.width}x${r.height}.png`);offerTemplate(exportTheme,exportPreset);},'image/png');}catch(e){console.error(e);notify(tx('导出失败，请检查浏览器内存','Export failed. Check available memory.'),true);}}
 function saveProject(){const data=JSON.stringify({format:'FreeCover',version:1,design:normalizeState(state)},null,2);blobDownload(new Blob([data],{type:'application/json'}),'FreeCover-design.json');notify(tx('已保存可再次编辑的设计稿','Editable design saved'));}
 async function loadProject(file){if(!file)return;if(file.size>26*1024*1024){notify(tx('设计稿过大','Project file too large'),true);return;}try{const parsed=JSON.parse(await file.text());if(parsed.format!=='FreeCover'||parsed.version!==1||!parsed.design)throw new Error('Invalid project');const candidate=normalizeState(parsed.design);
  if(candidate.photoData && !(await setPhotoData(candidate.photoData)))throw new Error('Invalid embedded image');
@@ -901,6 +976,150 @@ let typed=false,imported=false;
 $('copyPanel').addEventListener('input',()=>typed=true);
 new ResizeObserver(render).observe($('stageBody'));
 refreshFormats();bindInputs();showPanel('copyPanel');
+
+// Optional handoff after a local result. No storage or remote event collector.
+function resultFlow(product) {
+  const node=id=>document.getElementById(id);
+  const receipt=node('nextStep'), brief=node('workBrief'), invite=node('incoming');
+  const fragment=location.hash.slice(1);
+  const shared=fragment.startsWith('try=');
+  const localURL=/^https?:$/.test(location.protocol)?new URL(location.pathname,location.origin):new URL(document.querySelector('link[rel=canonical]').href);
+  const ref=document.referrer;
+  const origin=shared?'shared':ref?(new URL(ref).origin===location.origin?'internal':'external'):'direct';
+  // No file information, free text, IDs, campaign parameters or raw URLs in events.
+  const track=event=>document.dispatchEvent(new CustomEvent('freekit:step',{detail:{product,event,source:origin}}));
+  const text=(id,value)=>{node(id).textContent=value};
+  let shown, invitation, recipe, serial=0;
+  function refresh(){
+    if(shown){
+      const [title,info]=shown();
+      text('resultTitle',title);
+      text('resultDetail',info);
+    }
+    if(invitation)text('incomingInfo',invitation());
+  }
+  function finish(render,code,query='',scroll=true){
+    ++serial;
+    invite.hidden=true;
+    shown=render;
+    localURL.search=query;
+    localURL.hash='try='+code;
+    recipe=localURL.href;
+    text('linkNotice','');
+    node('linkText').hidden=true;
+    receipt.hidden=false;
+    refresh();
+    if(scroll&&!brief.open)requestAnimationFrame(()=>{
+      const box=receipt.getBoundingClientRect();
+      if(box.bottom>innerHeight-72||box.top<4)receipt.scrollIntoView({block:'center',behavior:'instant'});
+    });
+  }
+  function reset(){
+    ++serial;
+    receipt.hidden=true;
+    shown=recipe=null;
+  }
+  function accept(info,action){
+    if(!shared)return;
+    invitation=info||(()=>tx('分享的设置已失效。你仍可以使用下面的工具。','These settings are unavailable. You can still use the tool below.'));
+    node('acceptRecipe').hidden=!action;
+    if(action)node('acceptRecipe').onclick=()=>{
+      if(action()===false)return;
+      track('shared_start');
+      invite.hidden=true;
+    };
+    node('dismissRecipe').onclick=()=>{invite.hidden=true};
+    invite.hidden=false;
+    refresh();
+  }
+  node('shareRecipe').onclick=async()=>{
+    const token=serial,url=recipe;
+    if(!url)return;
+    let ok=false;
+    try{await navigator.clipboard.writeText(url);ok=true}catch{}
+    if(token!==serial)return;
+    node('linkText').hidden=ok;
+    if(ok){
+      track('share_copied');
+      text('linkNotice',tx('链接已复制，不含原图或输入的文字。','Link copied without images or personal text.'));
+    }else{
+      node('linkText').value=url;
+      node('linkText').focus();
+      node('linkText').select();
+      text('linkNotice',tx('请手动复制下方链接。','Copy the link below manually.'));
+    }
+  };
+  const fields=['briefGoal','briefScale','briefWhen'].map(node);
+  function compose(){
+    const choices=fields.map(s=>s.selectedOptions[0].textContent);
+    const ready=fields.every(s=>s.value);
+    node('copyBrief').disabled=!ready;
+    node('draft').hidden=!ready;
+    node('draft').value=ready?tx(
+      `Andy 你好，我在使用 ${product}。想咨询${choices[0]}，目前${choices[1]}，计划${choices[2]}开始。请介绍适合的服务、交付范围和报价。`,
+      `Hi Andy, I use ${product}. I'd like help with ${choices[0]}. ${fields[1].value==='4'?"I'm preparing to publish for the first time.":'I publish '+choices[1]+'.'} I'd like to start ${choices[2]}. Could we discuss scope, deliverables and a quote?`
+    ):'';
+    text('briefStatus','');
+  }
+  fields.forEach(field=>field.addEventListener('change',compose));
+  node('openBrief').onclick=()=>{
+    if(brief.open)return;
+    compose();brief.showModal();track('brief_open');
+  };
+  node('closeBrief').onclick=()=>brief.close();
+  node('copyBrief').onclick=async()=>{
+    const draft=node('draft');
+    if(!draft.value)return;
+    try{
+      await navigator.clipboard.writeText(draft.value);
+      text('briefStatus',tx('需求已复制。请粘贴到官网咨询表单，或自行发送给 Andy。','Copied. Paste it into the consultation form or send it to Andy.'));
+      track('brief_copied');
+    }catch{
+      draft.focus();draft.select();
+      text('briefStatus',tx('请手动复制上方需求。','Copy the draft above manually.'));
+    }
+  };
+  node('consultLink').addEventListener('click',()=>track('consult_visit'));
+  document.addEventListener('languagechanged',()=>{refresh();text('linkNotice','');compose()});
+  // Changing a fragment must not overwrite an open project or replace a private image.
+  window.addEventListener('hashchange',()=>{
+    invite.hidden=true;
+    if(!location.hash.startsWith('#try='))return;
+    invitation=()=>tx('链接已更改。请在新标签页打开，当前编辑会保留。','The link changed. Open it in a new tab to keep this work intact.');
+    node('acceptRecipe').hidden=true;
+    invite.hidden=false;
+    refresh();
+  });
+  track('view');
+  return {accept,finish,reset,track,code:shared?fragment.slice(4):null};
+}
+
+
+const handoff=resultFlow('FreeCover');
+
+function editHeadline(){
+  showPanel('copyPanel');
+  $('titleInput').focus();
+  $('titleInput').select();
+}
+$('editTitle').addEventListener('click',editHeadline);
+function offerTemplate(theme,preset){
+  const t=themeById(theme),p=presetById(preset);
+  const name=()=>tx(t.name,t.english||themeNames[t.id]);
+  $('toast').hidden=true;
+  handoff.track('export');
+  handoff.finish(()=>[
+    tx('已生成封面 · ','Cover ready · ')+p.w+' × '+p.h+' PNG',
+    tx(`分享「${name()}」的版式和尺寸，不含照片、标题或署名。`,
+       `Share the ${name()} theme and size without your photo, title or byline.`)
+  ],'template',new URLSearchParams({theme:t.id,preset:p.id}).toString());
+}
+const incomingTheme=THEMES.find(t=>t.id===route.get('theme'));
+const incomingPreset=PRESETS.find(p=>p.id===route.get('preset'));
+if(handoff.code==='template'&&incomingTheme&&incomingPreset){
+  handoff.accept(()=>tx('已打开共享模板，可直接改标题。','Shared template ready. Add your headline.'),editHeadline);
+}else handoff.accept(null);
+$('copyPanel').addEventListener('input',()=>handoff.track('edit'),{once:true});
 // Lightweight debug surface for automated acceptance tests. No network operations.
 window.__freecover={getState:()=>({...state,photoData:state.photoData?'[image omitted]':null}),exportPng,drawCover:()=>drawCover(document.createElement('canvas'),state,photo),renderTestDesign:(s)=>drawCover(document.createElement('canvas'),s,null),historyStats:()=>history.stats(),canUndo:()=>history.canUndo};
 
