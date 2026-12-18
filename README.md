@@ -22,7 +22,7 @@
 
 **🎨 FreeCover：免费开源的社媒封面制作工具，小红书 / Threads / X / YouTube / 公众号一键出图，无需注册、无水印、浏览器本地处理**
 
-- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 作者：AI酋长Andy（AI Chief Andy，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/FreeCover/) · [GitHub 仓库](https://github.com/AIPMAndy/FreeCover)
 - 联系：微信 `AIPMAndy`（备注「FreeCover」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
 - 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
