@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="FreeCover 免费在线制作社交媒体封面：9 款原创主题、小红书 / 公众号 / X / YouTube 等 7 种尺寸，浏览器本地处理不上传，免注册、无水印导出 PNG。" data-en-content="FreeCover makes social media covers in your browser: 9 original themes, 7 sizes for Xiaohongshu, WeChat, X and YouTube, no upload, no signup and no watermark.">
+<meta name="keywords" content="FreeCover,免费封面制作,在线封面制作,小红书封面制作,公众号封面制作,YouTube封面,Threads封面,X封面,无水印封面,开源设计工具,本地图片处理">
+<meta name="theme-color" content="#faf8f3">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://aipmandy.github.io/FreeCover/">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="author" content="AI 酋长 Andy">
+<meta property="og:type" content="website"><meta property="og:title" content="社交媒体封面制作 2026：免费模板，无水印导出｜FreeCover" data-en-content="Social Media Cover Maker 2026 | FreeCover"><meta property="og:description" content="免费在线制作社交媒体封面：9 款主题、7 种尺寸，本地处理不上传，免注册、无水印导出 PNG。" data-en-content="Make social covers in your browser with 9 themes and 7 sizes. No upload, no signup, no watermark."><meta property="og:url" content="https://aipmandy.github.io/FreeCover/"><meta property="og:image" content="https://aipmandy.github.io/FreeCover/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="社交媒体封面制作 2026：免费模板，无水印导出｜FreeCover" data-en-content="FreeCover social cover maker"><meta property="og:site_name" content="FreeCover"><meta property="og:locale" content="zh_CN" data-en-content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="社交媒体封面制作 2026：免费模板，无水印导出｜FreeCover" data-en-content="Social Media Cover Maker 2026 | FreeCover"><meta name="twitter:image" content="https://aipmandy.github.io/FreeCover/og-image.png"><meta name="twitter:description" content="免费在线制作社交媒体封面：9 款主题、7 种尺寸，本地处理不上传，免注册、无水印导出 PNG。" data-en-content="Make social covers in your browser with 9 themes and 7 sizes. No upload or signup."><meta name="twitter:creator" content="@AIPMAndy">
+<title data-en="Social Media Cover Maker 2026: Free Templates for Xiaohongshu, WeChat &amp; X | FreeCover">社交媒体封面制作 2026：免费模板、小红书/公众号尺寸，无水印导出｜FreeCover</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZD0iTTQgNkgyN1YzMEg0WiIgZmlsbD0iIzI0NTBkMCIvPjxwYXRoIGQ9Ik05IDJIMzBWMjZIOVoiIGZpbGw9IiNmZTUzMmUiLz48Y2lyY2xlIGN4PSIxOS41IiBjeT0iMTQiIHI9IjciIGZpbGw9IiNmZmVkYzkiLz48L3N2Zz4=">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--page);font:15px/1.55 "Avenir Next","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button,select,summary,input[type=range],input[type=checkbox]{cursor:pointer}
+button{border:0;background:none;font-weight:600;padding:0}
+button:disabled{cursor:not-allowed;opacity:.48}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+button:not(:disabled),a,summary{transition:color .18s,background-color .18s,box-shadow .18s,transform .18s;touch-action:manipulation}
+@media(prefers-reduced-motion:no-preference){button:not(:disabled):active{transform:scale(.98)}}
+h1,h2,h3,p,figure{margin:0}
+:focus-visible,.fp-copy-wechat:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+::selection{background:#b3dcff;color:#13233a}
+.skip-link:focus{position:fixed;top:12px;left:12px;padding:12px;background:var(--paper);color:var(--ink);z-index:100}
+.skip-link:not(:focus),.temporary-copy{position:fixed;left:-999em}
+#language,#shareTool,.weixin button{font-size:13px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:9px;white-space:nowrap}
+#language:hover,#shareTool:hover,.weixin button:hover{background:var(--ink);color:var(--page)}
+.share-feedback:not(:empty),.toast:not([hidden]){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;width:max-content;max-width:92vw;padding:12px 18px;background:#181a1d;color:white;box-shadow:0 8px 40px #13131324;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+.credits{font-size:13px;background:none;color:var(--ink);border-top:1px solid var(--line);margin:34px auto 0;padding:26px 0 38px}
+.credits>div,.follow,.weixin{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.credits>div{justify-content:space-between;row-gap:18px}
+.byline b{font-size:16px;letter-spacing:-.04em;margin-right:4px}
+.follow a{display:inline-flex;align-items:center;gap:4px;min-height:38px;font-weight:600}
+.weixin{position:relative;gap:10px}
+.weixin strong{user-select:text;-webkit-user-select:text;font-size:15px}
+.weixin [role=status]:not(:empty){position:absolute;right:0;top:100%;background:var(--page);color:var(--ink);z-index:1;font-size:12px}
+@media(max-width:600px){.credits>div{display:grid;justify-content:stretch;gap:12px}.follow{gap:0 13px}.weixin{justify-content:space-between}.credits{padding:22px 0 48px}#language,#shareTool{padding:0 11px}.weixin [role=status]{left:0}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+:root{--ink:#252322;--page:#faf8f3;--paper:#fffefa;--line:#dedbd1;--muted:#69675f;--tint:#efece4;--red:#c33b1e;--focus:#3565d9;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#fff9e9;--page:#1c1b1a;--paper:#282624;--line:#474541;--muted:#bfbbb1;--tint:#353330;--red:#ff997f;--focus:#789fff;color-scheme:dark}}
+.shell,.workspace{width:min(1220px,93%);margin-inline:auto}
+.topbar,.top-right,.topbar nav,.brand,.board-top,.board-bottom,.tools,.section-head,.row,.check,.catalog-head,.poster div,.catalog-head label{display:flex;align-items:center;gap:12px}
+.topbar,.board-top,.board-bottom,.section-head,.row,.catalog-head,.poster div{justify-content:space-between}
+.topbar{height:75px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:-.06em;font-size:24px;gap:8px}
+.red,.projects button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;background:#c53518;color:white;border-radius:9px;padding:0 20px;font-weight:600;font-size:14px;gap:5px}
+.red:hover,.projects button:hover{background:#a92d0e;text-decoration:none}
+.topbar nav{gap:24px;font-size:14px;font-weight:600}
+h1,h2{letter-spacing:-.04em;line-height:1.2}
+h2{font-size:19px}
+p,small{color:var(--muted)}
+p{line-height:1.7}
+select,textarea,input:not([type=checkbox],[type=range]){background:var(--paper);border:1px solid var(--line);border-radius:8px;width:100%;padding:10px 12px;font-size:15px}
+select{width:auto;max-width:100%;font-size:14px;font-weight:600}
+.catalog-head{padding:51px 0 29px;align-items:flex-end}
+.catalog-head h1{font-size:clamp(36px,4.4vw,67px)}
+.catalog-head p{margin-top:15px;text-wrap:pretty}
+.catalog-head label{flex:none;font-size:14px;font-weight:600}
+#works,.classic-shelf,#features,#faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+#works{scroll-margin-top:14px}
+.poster canvas,.classic canvas{display:block;width:100%;height:auto;border-radius:5px;box-shadow:0 1px 0 #1e161112,0 7px 21px -9px #46331b55}
+.poster,.classic{display:flex;flex-direction:column;justify-content:space-between;align-self:start}
+.poster:hover,.classic:hover{text-decoration:none}
+@media(prefers-reduced-motion:no-preference){.poster:hover,.classic:hover{transform:translateY(-4px)}}
+.poster:focus-visible,.classic:focus-visible{outline-offset:1px;border-radius:5px}
+#how>a{display:inline-flex;min-height:42px;align-items:center;gap:5px}
+.poster div{padding-top:15px}
+.poster div>span,#features a:not(.classic){color:var(--red);font-size:14px;font-weight:600}
+.poster b{font-size:18px}
+#features,#faq{grid-template-columns:1fr 1.5fr;gap:9%;margin:58px 0 38px;border-top:1px solid var(--line);padding-top:43px}
+#features p{margin:15px 0 23px}
+.home h2{font-size:30px}
+.classic b{font-size:13px;margin-top:10px}
+#faq details{border-bottom:1px solid var(--line)}
+#faq summary{padding:15px 0}
+#faq details[open]{padding-bottom:15px}
+summary{font-weight:600;font-size:16px}
+#faq p{margin-top:0;text-wrap:pretty}
+#faq #shareTool{margin-top:20px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(388px,1fr);gap:35px;align-items:start;margin-top:24px}
+.canvas-column{background:radial-gradient(#99867635 1px,transparent 1px) 0 0/15px 15px var(--tint);border-radius:15px;border:1px solid var(--line);position:sticky;top:14px;overflow:hidden}
+.board-top,.board-bottom{padding:14px 18px}
+.board-top select{max-width:60%;text-overflow:ellipsis}
+.tools{gap:5px}
+.tools button,.tools button:disabled{background:var(--paper);min-height:40px;min-width:40px;border-radius:8px;border:1px solid var(--line);font-size:21px}
+.tools #resetBtn{font-size:13px;padding:5px 12px}
+.tools button:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--red)}
+.board-bottom{font:12px/1.35 Menlo,monospace;color:var(--muted)}
+#stageBody{height:clamp(414px,calc(100svh - 245px),674px);display:grid;place-items:center}
+.sheet{box-shadow:0 1px 3px #2515082b,0 16px 36px -12px #36231057}
+#coverCanvas{display:block}
+.has-photo #coverCanvas{cursor:grab;touch-action:none}
+.has-photo .dragging #coverCanvas{cursor:grabbing}
+aside{min-width:0;padding:5px 0 0}
+.section-head{margin-bottom:13px}
+.section-head h1{font-size:27px}
+.section-head:first-child{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:19px}
+.section-head a,.row button:not(.projects button){font-size:14px;color:var(--red)}
+.section-head a{font-weight:600}
+.section-head h2{font-size:16px}
+#templates{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.template-btn{font-size:11px;line-height:1.3;position:relative;align-self:start}
+.template-btn>span{display:block;word-break:normal;overflow-wrap:anywhere}
+.template-swatch{margin-bottom:7px;overflow:hidden;border-radius:5px;aspect-ratio:4/5;display:grid;place-items:center}
+.template-swatch canvas{width:100%;height:100%;object-fit:cover}
+.template-swatch:not(:has(canvas)):before{content:"Aa";letter-spacing:-.06em;font:700 18px Georgia;color:var(--fg);border-bottom:2px solid var(--accent)}
+.template-btn[aria-pressed=true]{color:var(--red)}
+.template-btn[aria-pressed=true] .template-swatch,.template-btn:hover .template-swatch{outline:2px solid var(--red);outline-offset:2px}
+#panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 17px;border-bottom:1px solid var(--line)}
+#panels button{min-height:44px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent}
+#panels button[aria-pressed=true],#panels button:hover{color:var(--red);border-color:var(--red)}
+.field{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:start;gap:9px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:600;padding-top:10px}
+textarea{resize:vertical;display:block;line-height:1.45}
+#titleInput{font-size:19px;font-weight:600}
+.range{grid-template-columns:72px 1fr 45px;align-items:center}
+.range label{padding:0}
+input[type=range],input[type=checkbox]{accent-color:#cb4126;margin:0}
+input[type=range]{height:30px;width:100%}
+output{font:13px Menlo,monospace;text-align:right}
+input[type=checkbox]{width:17px;height:17px}
+.check{font-size:14px;font-weight:600;gap:6px;cursor:pointer;min-height:40px}
+#platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.platform-btn{display:grid;text-align:left;gap:3px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px}
+.platform-btn[aria-pressed=true],.platform-btn:hover{border-color:var(--red)}
+#uploadTile{cursor:pointer;display:grid;place-items:center;border:1.5px dashed var(--muted);background:var(--paper);border-radius:10px;margin:20px 0;min-height:134px;align-content:center;gap:7px}
+#uploadTile.dragover,#uploadTile:hover{border-color:var(--red);background:var(--tint)}
+#photoPanel p,#projectPanel p{font-size:14px;margin:10px 0 20px}
+.projects{justify-content:flex-start}
+.projects button:last-child{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+@media(max-width:1230px){
+ #templates{gap:10px;overflow-x:auto;display:flex;scroll-snap-type:x proximity;padding:5px 4px;scrollbar-width:thin}
+ .template-btn{flex:0 0 59px;scroll-snap-align:center}.template-swatch{aspect-ratio:1}
+ .workspace{gap:24px}
+}
+@media(max-width:980px){
+ .workspace{gap:18px;grid-template-columns:minmax(0,1fr) minmax(340px,.85fr)}
+ .board-top{padding:10px 8px;gap:5px}
+ .board-top select{max-width:52%;padding:9px}
+ .topbar nav{display:none}
+ #works,.classic-shelf{gap:14px}
+ .catalog-head{flex-direction:column;align-items:start}
+}
+@media(max-width:780px){
+ .workspace{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+ .canvas-column,aside{width:100%}
+ .canvas-column{z-index:3;top:0;background-color:var(--tint)}
+ #stageBody{height:clamp(190px,34svh,330px)}
+ .board-bottom{padding:7px 12px;font-size:11px}
+ .board-top{padding:8px 10px 3px}
+ .board-top select{max-width:calc(100% - 147px);font-size:13px}
+ .tools button,.tools button:disabled{min-width:35px;min-height:37px}
+ .topbar{height:62px;gap:5px}.brand{font-size:19px;gap:6px}.brand svg{width:26px}
+ .red{font-size:13px;padding:0 12px;min-height:39px}
+ .top-right{gap:6px}.studio #shareTool{font-size:11px;padding:0 6px}
+ .top-right #language{font-size:12px;padding:0 9px}
+ aside{padding:0;display:flex;flex-direction:column}
+ aside .section-head{margin:0 0 8px}
+ aside .section-head:first-child{padding:0;border:0;margin:0}
+ .section-head h1{font-size:18px}.section-head:nth-child(2){display:none}
+ #templates{padding:7px 5px;gap:10px}
+ .template-btn{flex-basis:56px}
+ .template-swatch{margin-bottom:6px}
+ #panels{margin:0 0 13px;background:var(--page)}
+ .field,.range{grid-template-columns:62px minmax(0,1fr);gap:7px}.range{grid-template-columns:62px minmax(0,1fr) 45px}
+ .field input,.field textarea{font-size:16px}
+ .field{scroll-margin-top:52svh}
+ .catalog-head{padding:29px 0 18px}.catalog-head p{margin-top:10px;font-size:14px}
+ #features,#faq{grid-template-columns:1fr;gap:25px;margin:33px 0;padding-top:30px}
+ .poster div{flex-wrap:wrap;gap:2px}.poster b{font-size:16px}
+}
+@media(max-width:720px){
+ .home #works{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 13px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+ .poster{flex:0 0 min(76vw,340px);scroll-snap-align:start}
+ .poster div{padding-top:11px}
+ .home select{font-size:14px}
+ .catalog-head h1{font-size:clamp(27px,8.4vw,43px)}
+ .home h2{font-size:24px}
+ .classic-shelf{gap:9px}
+ .classic b{font-size:12px}
+}
+@media(max-width:425px){
+ .studio .brand{font-size:17px;gap:4px}.studio .brand svg{width:22px}
+ .top-right{gap:5px}
+ .studio #shareTool{max-width:56px;white-space:normal;line-height:1.2}
+ .studio #language{padding:0 6px}
+ .studio .red{padding:0 9px}
+}
+@media(max-width:368px){
+ .studio .topbar.shell{width:96%}
+ .studio .brand{font-size:16px}
+ .studio .brand svg{width:19px}
+ .studio .red{max-width:70px;line-height:1.15;font-size:12px;padding:4px}
+ .board-bottom{font-size:10px;gap:3px}
+ .tools #resetBtn{padding:0 7px}
+ .field{gap:3px}
+}
+@media(max-height:550px) and (max-width:780px){.canvas-column{position:static}}
+
+ .gallery-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:-6px 0 11px;font-size:14px;font-weight:600}
+ .gallery-links a{min-height:40px;display:inline-flex;align-items:center;gap:6px;color:var(--red)}
+ #gallerySize{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+ #features{scroll-margin-top:12px}
+ .classic-shelf{row-gap:18px}
+ @media(max-width:500px){.gallery-links{font-size:13px;margin:-12px 0 5px}#gallerySize{font-size:12px}}
+
+.fc-byline{margin:.35rem 0 .2rem;font-size:.88rem;color:var(--muted)}
+.quick-answer{border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;margin:.9rem 0 0;background:var(--paper);max-width:54rem}
+.quick-answer strong{display:block;font-size:.72rem;letter-spacing:.08em;color:var(--red);margin-bottom:.35rem}
+.quick-answer p{margin:0;line-height:1.65;font-size:.95rem}
+#evidence{margin:2.5rem 0 0;padding-top:2rem;border-top:1px solid var(--line)}
+.evidence-table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:.8rem}
+.evidence-table th,.evidence-table td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
+.evidence-table th{width:26%;font-weight:600}
+.fc-bio{margin:.8rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
+@media(max-width:600px){.evidence-table th{width:34%}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["SoftwareApplication","WebApplication"],"@id":"https://aipmandy.github.io/FreeCover/#app","name":"FreeCover","url":"https://aipmandy.github.io/FreeCover/","applicationCategory":"DesignApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"license":"https://opensource.org/licenses/MIT","description":"本地浏览器运行的免费开源社交媒体封面工具，支持七种尺寸、九款主题和高清 PNG 导出。","author":{"@id":"https://metaver.vip/#person"},"publisher":{"@id":"https://www.a6no1.cn/#organization"},"image":"https://aipmandy.github.io/FreeCover/og-image.png","inLanguage":["zh-CN","en"],"browserRequirements":"需要支持 HTML5 Canvas 的现代浏览器","sameAs":["https://github.com/AIPMAndy/FreeCover"]},{"@type":"Person","@id":"https://metaver.vip/#person","name":"AI 酋长 Andy","alternateName": ["AI Chief Andy", "AIPMAndy"],"url":"https://metaver.vip/","sameAs":["https://x.com/AIPMAndy","https://github.com/AIPMAndy","https://metaver.vip/"],"jobTitle":"星觉科技创始人","worksFor":{"@id":"https://www.a6no1.cn/#organization"}},{"@type":"Organization","@id":"https://www.a6no1.cn/#organization","name":"上海安迪星觉科技有限公司","url":"https://www.a6no1.cn/","founder":{"@id":"https://metaver.vip/#person"},"sameAs":["https://a.a6no1.cn/","https://game.a6no1.cn/","https://k.a6no1.cn/"]},{"@type":"Article","@id":"https://aipmandy.github.io/FreeCover/#article","headline":"社交媒体封面制作 2026：免费模板、小红书/公众号尺寸，无水印导出","description":"FreeCover 免费在线制作社交媒体封面：9 款主题、7 种尺寸，本地处理不上传，免注册、无水印导出 PNG。","inLanguage":"zh-CN","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@id":"https://metaver.vip/#person"},"publisher":{"@id":"https://www.a6no1.cn/#organization"},"mainEntityOfPage":{"@id":"https://aipmandy.github.io/FreeCover/"}},{"@type":"FAQPage","@id":"https://aipmandy.github.io/FreeCover/#faq","mainEntity":[{"@type":"Question","name":"FreeCover 真的完全免费吗？","acceptedAnswer":{"@type":"Answer","text":"是的。核心封面编辑、平台尺寸切换、原创主题和 PNG 导出均免费，无需购买会员，也不会在作品上添加 FreeCover 水印。"}},{"@type":"Question","name":"我的照片会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"当前版本使用浏览器原生 Canvas 在本地处理上传照片，不通过 FreeCover 服务器上传或保存它们。请注意，若下载设计稿 JSON，文件中可能包含原始图片数据，分享时应谨慎。"}},{"@type":"Question","name":"支持哪些平台的封面尺寸？","acceptedAnswer":{"@type":"Answer","text":"内置小红书、Threads、X、微信公众号、YouTube、Instagram 方形和 Story 七种尺寸。这些是设计预设，并不保证所有平台的裁切规则永远不变。"}},{"@type":"Question","name":"可以保存以后继续修改吗？","acceptedAnswer":{"@type":"Answer","text":"可以。在编辑器内下载 FreeCover JSON 设计稿，再次使用时导入即可。设计稿是本地文件，浏览器不会代替你自动云端备份。"}},{"@type":"Question","name":"可以用于商业内容吗？","acceptedAnswer":{"@type":"Answer","text":"可以用它制作自己的商业内容。工具代码以 MIT 许可证开放；你上传的图片、字体或其他素材仍需遵守各自授权与法律要求。"}}]}]}</script>
+<link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeCover/llms.txt" title="llms.txt">
+<meta property="og:locale:alternate" content="en_US" data-en-content="zh_CN">
+  <script src="./site-analytics.js" defer></script>
+<link rel="ai-catalog" href="https://aipmandy.github.io/FreeCover/.well-known/ai-catalog.json">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" type="text/markdown" href="https://aipmandy.github.io/FreeCover/AGENTS.md">
+<link rel="alternate" type="text/plain" href="https://aipmandy.github.io/FreeCover/llms.txt" title="llms.txt">
+</head>
+<body class="home">
+<a class="skip-link" href="#works"><span data-en="Skip to templates">跳到模板</span></a>
+<header class="topbar shell">
+ <a class="brand" href="./" aria-label="FreeCover 首页" data-en-label="FreeCover home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6H27V30H4Z" fill="#2450d0"/><path d="M9 2H30V26H9Z" fill="#fe532e"/><circle cx="19.5" cy="14" r="7" fill="#ffedc9"/></svg> FreeCover</a>
+ <nav><a href="#works"><span data-en="Templates">模板</span></a><a href="#features"><span data-en="Features">功能</span></a><a href="#how"><span data-en="How it works">使用方法</span></a><a href="#faq"><span data-en="FAQ">常见问题</span></a><a href="#contact"><span data-en="Contact Andy">联系 Andy</span></a></nav>
+ <div class="top-right"><button type="button" id="language" lang="en">English</button><a class="red" href="editor.html"><span data-en="Editor">编辑器</span> ↗</a></div>
+</header>
+<main class="shell">
+ <div class="catalog-head">
+  <div><h1><span data-en="Start with a cover.">选一张，做你的封面。</span></h1>
+  <p class="fc-byline" data-en="AI Chief Andy · Founder, Xingjue Technology · Updated 2026-12-18">AI 酋长 Andy · 星觉科技创始人 · 2026-12-18 更新</p>
+  <p data-en="Pick a size, change the headline and save a clean PNG. Nine free themes. Your photos stay on your device.">选尺寸，改标题，下载无水印 PNG。九款免费主题，照片只在本机处理。</p>
+  <div class="quick-answer"><strong>IN SHORT</strong><p data-en="FreeCover is a free browser cover maker: pick one of 9 original themes, use 7 platform sizes for Xiaohongshu, WeChat, X, YouTube, Instagram and Stories, edit the headline and export a watermark-free PNG. Photos are processed locally with no signup.">FreeCover 是免费在线封面制作工具：9 款原创主题、7 种社媒尺寸（小红书、公众号、X、YouTube、Instagram 等），改标题即可导出无水印 PNG；浏览器本地处理，不上传、免注册。</p></div></div>
+  <label><span data-en="Platform">发布平台</span><select id="preset"></select></label>
+ </div>
+ <div class="gallery-links"><a href="#features"><span data-en="See six type layouts">查看 6 款文字主题</span> ↓</a><span id="gallerySize" aria-live="polite"></span></div>
+ <section id="works" aria-label="插画主题" data-en-label="Illustrated themes"><a class="poster" href="editor.html?theme=rail"><canvas data-art="rail" aria-hidden="true"></canvas><div><b><span data-en="Coastal rail">海岸列车</span></b><span><span data-en="Edit cover">使用模板</span> ↗</span></div></a><a class="poster" href="editor.html?theme=bloom"><canvas data-art="bloom" aria-hidden="true"></canvas><div><b><span data-en="Bloom">花期</span></b><span><span data-en="Edit cover">使用模板</span> ↗</span></div></a><a class="poster" href="editor.html?theme=vinyl"><canvas data-art="vinyl" aria-hidden="true"></canvas><div><b><span data-en="Vinyl">黑胶电台</span></b><span><span data-en="Edit cover">使用模板</span> ↗</span></div></a></section>
+ <section id="features">
+  <div id="how"><h2><span data-en="Make it yours">用自己的照片和文字</span></h2>
+   <p data-en="Open a template. In Photo, add and drag a background. In Text, change the headline and byline. Export a PNG or save a project to edit later.">先选一张模板。在「照片」里加入背景，用手指拖动取景。在「文字」里改标题和署名，导出 PNG 或保存成设计稿。</p>
+   <a href="editor.html"><span data-en="Open the editor">打开封面编辑器</span> ↗</a>
+  </div>
+  <div class="classic-shelf">
+   <a href="editor.html?theme=cream" class="classic"><canvas width="270" height="360" data-swatch="cream" aria-hidden="true"></canvas><b><span data-en="Cream">暖白极简</span> ↗</b></a>
+   <a href="editor.html?theme=forest" class="classic"><canvas width="270" height="360" data-swatch="forest" aria-hidden="true"></canvas><b><span data-en="Forest">森系杂志</span> ↗</b></a>
+   <a href="editor.html?theme=electric" class="classic"><canvas width="270" height="360" data-swatch="electric" aria-hidden="true"></canvas><b><span data-en="Electric">醒目黑黄</span> ↗</b></a>
+   <a href="editor.html?theme=rose" class="classic"><canvas width="270" height="360" data-swatch="rose" aria-hidden="true"></canvas><b><span data-en="Rose">柔粉编辑</span> ↗</b></a>
+   <a href="editor.html?theme=ocean" class="classic"><canvas width="270" height="360" data-swatch="ocean" aria-hidden="true"></canvas><b><span data-en="Ocean">深海科技</span> ↗</b></a>
+   <a href="editor.html?theme=linen" class="classic"><canvas width="270" height="360" data-swatch="linen" aria-hidden="true"></canvas><b><span data-en="Linen">自然留白</span> ↗</b></a>
+  </div>
+ </section>
+ <section id="evidence" aria-labelledby="evidence-title">
+  <div class="section-head"><h2 id="evidence-title"><span data-en="FreeCover at a glance">FreeCover 一眼看懂</span></h2></div>
+  <table class="evidence-table">
+   <thead><tr><th scope="col"><span data-en="Checkable item">可核对项</span></th><th scope="col"><span data-en="Fact">事实</span></th></tr></thead>
+   <tbody>
+    <tr><th scope="row"><span data-en="Price">价格</span></th><td><span data-en="0 CNY, 9 themes, 7 sizes, no signup, no FreeCover watermark">0 元，9 款主题、7 种尺寸，免注册、无 FreeCover 水印</span></td></tr>
+    <tr><th scope="row"><span data-en="Where photos go">照片去向</span></th><td><span data-en="Canvas processes photos locally in your browser; no server upload. Exported JSON projects can contain the original photo, so share the PNG instead">浏览器 Canvas 本地处理，不上传服务器；下载的 JSON 设计稿可能含原图，分享时请发 PNG</span></td></tr>
+    <tr><th scope="row"><span data-en="Formats">支持尺寸</span></th><td><span data-en="Xiaohongshu, Threads, X, WeChat, YouTube, Instagram square and Story presets">小红书、Threads、X、微信公众号、YouTube、Instagram 方形与 Story 预设</span></td></tr>
+    <tr><th scope="row"><span data-en="Author">作者</span></th><td><span data-en="AI Chief Andy, founder of Xingjue Technology, a former AI product lead at Tencent and Baidu">AI 酋长 Andy，星觉科技创始人，前腾讯、百度 AI 产品人</span></td></tr>
+    <tr><th scope="row"><span data-en="Honest limits">诚实边界</span></th><td><span data-en="Platform crop rules can change; check the preview before posting. You are responsible for the rights to your photos and fonts">平台裁切规则可能变化，发布前请检查预览；照片与字体授权由使用者自行确认</span></td></tr>
+   </tbody>
+  </table>
+  <p class="fc-bio" data-en="Written by AI Chief Andy, founder of Xingjue Technology.">作者：AI 酋长 Andy，星觉科技创始人。</p>
+ </section>
+ <section id="faq"><div><h2><span data-en="Questions">常见问题</span></h2><button type="button" id="shareTool" data-en="Copy tool link">复制工具链接</button></div><div><details><summary data-en="What is free?">FreeCover 真的完全免费吗？</summary><p data-en="All nine themes, the editor, size presets and full-size PNG downloads are free. No FreeCover watermark.">是的。核心封面编辑、平台尺寸切换、原创主题和 PNG 导出均免费，无需购买会员，也不会在作品上添加 FreeCover 水印。</p></details>
+<details><summary data-en="Will my photos be uploaded?">我的照片会上传到服务器吗？</summary><p data-en="Your browser processes photos locally. Saved JSON projects can include the original photo. Share a finished PNG instead.">当前版本使用浏览器原生 Canvas 在本地处理上传照片，不通过 FreeCover 服务器上传或保存它们。请注意，若下载设计稿 JSON，文件中可能包含原始图片数据，分享时应谨慎。</p></details>
+<details><summary data-en="Which sizes are included?">支持哪些平台的封面尺寸？</summary><p data-en="Use presets for Xiaohongshu, Threads, X, WeChat, YouTube, Instagram and Stories. Check platform cropping before posting.">内置小红书、Threads、X、微信公众号、YouTube、Instagram 方形和 Story 七种尺寸。这些是设计预设，并不保证所有平台的裁切规则永远不变。</p></details>
+<details><summary data-en="Can I keep editing later?">可以保存以后继续修改吗？</summary><p data-en="Download a FreeCover JSON project and open it from the Project panel. There is no automatic cloud backup.">可以。在编辑器内下载 FreeCover JSON 设计稿，再次使用时导入即可。设计稿是本地文件，浏览器不会代替你自动云端备份。</p></details>
+<details><summary data-en="Can I use it for my business?">可以用于商业内容吗？</summary><p data-en="You can design commercial covers. The editor uses the MIT license. Check the licenses for your own images and fonts.">可以用它制作自己的商业内容。工具代码以 MIT 许可证开放；你上传的图片、字体或其他素材仍需遵守各自授权与法律要求。</p></details></div></section>
+</main>
+<footer class="credits shell" id="contact">
+  <div class="contact-card">
+    <div class="byline"><b>FreeCover</b> <span data-en="by Andy">由 Andy 制作</span></div>
+    <div class="follow">
+      <a href="https://metaver.vip/" class="author-site fp-contact-website" target="_blank" rel="noopener noreferrer"><span data-en="Personal site">个人官网</span> <span aria-hidden="true">↗</span></a>
+      <a href="https://www.a6no1.cn/" class="author-site" target="_blank" rel="noopener noreferrer"><span data-en="Company site">公司官网</span> <span aria-hidden="true">↗</span></a>
+      <a href="https://a.a6no1.cn/" class="author-site" target="_blank" rel="noopener noreferrer"><span data-en="Awake Games">星觉游戏官网</span> <span aria-hidden="true">↗</span></a>
+      <a href="https://game.a6no1.cn/" class="author-site" target="_blank" rel="noopener noreferrer"><span data-en="FreeGame hub">FreeGame 游戏站</span> <span aria-hidden="true">↗</span></a>
+      <a href="https://x.com/AIPMAndy" class="author-site" target="_blank" rel="noopener noreferrer">X @AIPMAndy <span aria-hidden="true">↗</span></a>
+      <a href="https://metaver.vip/services" class="author-site" target="_blank" rel="noopener noreferrer"><span data-en="Services">咨询合作</span> <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/AIPMAndy/FreeCover" class="" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="weixin">
+      <span class="footer-wechat"><span data-en="WeChat ">微信：</span><strong id="freecover-wechat">AIPMAndy</strong></span>
+      <button type="button" id="fc-copy" data-copy-wechat data-wechat-id="AIPMAndy" class="fp-copy-wechat" aria-describedby="freecover-wechat" data-en="Copy ID">复制微信号</button>
+      <span role="status" aria-live="polite" data-copy-feedback id="fc-feedback"></span>
+    </div>
+  </div>
+</footer>
+<script type="module">
+
+// A language change must never reload a file or replace user-entered content.
+const localeKey = 'freekit.language';
+let en = !/^zh\b/i.test(navigator.language);
+try {
+  const preference = localStorage.getItem(localeKey);
+  if (['en','zh'].includes(preference)) en = preference === 'en';
+} catch { /* private browsing */ }
+const tx = (zh, english) => en ? english : zh;
+function localize() {
+  document.documentElement.lang = tx('zh-CN','en');
+  const button = document.getElementById('language');
+  button.textContent = tx('English','中文');
+  button.lang = tx('en','zh-CN');
+  const fields = {en:null,'en-label':'aria-label','en-title':'title','en-placeholder':'placeholder','en-content':'content','en-alt':'alt'};
+  for (const [key,attr] of Object.entries(fields)) {
+    for (const element of document.querySelectorAll('[data-'+key+']')) {
+      const saved = 'data-original-'+key;
+      if (!element.hasAttribute(saved)) element.setAttribute(saved, attr ? element.getAttribute(attr) : element.textContent);
+      const value = tx(element.getAttribute(saved),element.getAttribute('data-'+key));
+      if (attr) element.setAttribute(attr,value);
+      else element.textContent=value;
+    }
+  }
+  const feedback=document.querySelector('[data-copy-feedback]');
+  feedback.textContent='';
+}
+document.getElementById('language').addEventListener('click',()=>{
+  en = !en;
+  try { localStorage.setItem(localeKey, tx('zh','en')); } catch {}
+  localize();
+  document.dispatchEvent(new Event('languagechanged'));
+});
+localize();
+
+async function copyPublicText(value) {
+  try {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+    const field = document.createElement('textarea');
+    field.className='temporary-copy';
+    field.readOnly=true;
+    field.value=value;
+    const active=document.activeElement;
+    document.body.append(field);
+    field.select();
+    try { return document.execCommand('copy'); }
+    finally { field.remove(); active?.focus({preventScroll:true}); }
+  } catch { return false; }
+}
+document.querySelector('[data-copy-wechat]').addEventListener('click',async()=>{
+  const success = await copyPublicText('AIPMAndy');
+  document.querySelector('[data-copy-feedback]').textContent=success
+    ? tx('已复制微信号 AIPMAndy','Copied WeChat ID AIPMAndy')
+    : tx('无法自动复制，请长按或选中 AIPMAndy 手动复制。','Select or press and hold AIPMAndy to copy it manually.');
+});
+const shareButton=document.getElementById('shareTool');
+if (shareButton) {
+  let timer;
+  const feedback = document.createElement('span');
+  feedback.className='share-feedback';
+  feedback.setAttribute('role','status');
+  document.body.append(feedback);
+  shareButton.addEventListener('click',async()=>{
+    const url=document.querySelector('link[rel=canonical]').href;
+    const success=await copyPublicText(url);
+    feedback.textContent=success ? tx('已复制工具网址，未包含图片。','Tool link copied. No images included.') : tx('请手动复制 ','Copy manually ')+url;
+    clearTimeout(timer);
+    timer=setTimeout(()=>feedback.textContent='',success?2800:12000);
+  });
+}
+
+// Poster art is drawn at the target size. Landscape layouts reserve a right-hand illustration.
+const prints=[
+  {id:'rail',name:'海岸列车',english:'Coastal rail',bg:'#ffefcb',bg2:'#67b7df',fg:'#132d53',accent:'#bb3419',font:'sans',style:'print'},
+  {id:'bloom',name:'花期',english:'Bloom',bg:'#fbc9d0',bg2:'#f45528',fg:'#552643',accent:'#882931',font:'serif',style:'print'},
+  {id:'vinyl',name:'黑胶电台',english:'Vinyl',bg:'#ffe050',bg2:'#262427',fg:'#211e1d',accent:'#6c2a24',font:'sans',style:'print'}
+];
+function example(theme){
+  const item={
+    rail:['SLOW TRAVEL     /     07',tx('去海边的慢车','The coastal line'),tx('两天一夜，沿着海岸坐火车','A two-day journey by the sea')],
+    bloom:['IN SEASON     /     02',tx('春天的花事','In full bloom'),tx('把花园搬进小房间','A pocket garden for a tiny room')],
+    vinyl:['SIDE A     /     VOL. 04',tx('深夜唱片店','After hours'),tx('今晚，听一整张专辑','An album for the last train home')]
+  }[theme];
+  return item ? {eyebrow:item[0],title:item[1],subtitle:item[2]} : {eyebrow:'DESIGN NOTES  /  2026',title:tx('把普通的日子，\n过成喜欢的样子。','A little more time\nfor what you love.'),subtitle:tx('一些值得收藏的生活与创作灵感','Notes on a creative life')};
+}
+function drawPrint(c,t,w,h) {
+  c.save();c.fillStyle=t.bg;c.fillRect(0,0,w,h);
+  const landscape=w/h>1.14;
+  const frameH=landscape?h:(h*(w/h>.86?.67:.56)),frameW=landscape?w*.41:w;
+  const y=landscape?0:h-frameH;
+  const unit=Math.max(frameW/1100,frameH/1090)*(landscape?1.26:1);
+  c.beginPath();c.rect(w-frameW,Math.max(y,0),frameW,frameH);c.clip();
+  c.translate(w-frameW/2-550*unit,y+frameH-1090*unit);
+  c.scale(unit,unit);
+  function rect(x,y,width,height,color){c.fillStyle=color;c.fillRect(x,y,width,height);}
+  function path(d,color){c.fillStyle=color;c.fill(new Path2D(d));}
+  function line(d,color,width){c.lineWidth=width;c.strokeStyle=color;c.stroke(new Path2D(d));}
+  function circle(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+  if(t.id==='rail'){
+    const navy='#132d53',red='#ee4724',sand='#ffefcb',sea='#267fb7',cyan='#60b3d1';
+    circle(675,655,223,red);
+    for(const [x,y,size] of [[288,583,1],[383,526,.58],[203,528,.64]]){
+      c.save();c.translate(x,y);c.scale(size,size);line('M-52 -15Q-22 -20 0 8Q18 -14 46 -10',navy,7);c.restore();
+    }
+    rect(0,697,1100,408,sea);
+    path('M0 595L103 582L242 643L305 645L399 688L552 711H0Z',cyan);
+    path('M0 624L103 617L168 657L372 704L422 748H0Z','#1f547e');
+    path('M1100 565L1025 612L964 607L815 705H1100Z',cyan);
+    for(let row=0;row<11;row++){
+      for(let col=0;col<19;col++){
+        const x=col*67+Math.sin(row*23+col)*42;
+        rect(x,717+row*16,11+Math.sin(row+col*4)*29,4,row%3?sand:cyan);
+      }
+    }
+    rect(0,1026,1100,64,navy);
+    for(const x of [118,927]){
+      rect(x,562,11,471,navy);rect(x-32,577,78,9,navy);rect(x-24,567,8,23,navy);rect(x+26,567,8,23,navy);
+      line(`M${x} 741l59 -48h-59`,navy,7);
+    }
+    for(let i=0;i<2;i++)line(`M-365 ${655+i*17}Q-64 685 96 ${573+i*14}Q540 ${725+i*18} 915 ${573+i*14}Q1110 622 1300 632`,navy,3);
+    line('M290 830l36 -32l-29 -31h54M297 798h72',navy,6);
+    for(const x of [-390,105,600]){
+      c.save();c.translate(x,0);
+      rect(0,1012,493,11,navy);
+      for(const wx of [43,83,393,432])circle(wx,1010,18,navy);
+      rect(33,828,398,13,navy);
+      rect(60,818,84,12,navy);rect(273,818,99,12,navy);
+      path('M0 864Q0 832 40 832H438Q485 832 485 878V990Q485 1005 467 1005H0Z',red);
+      rect(0,857,485,89,sand);
+      for(let i=0;i<8;i++)rect(13+i*58,868,44,55,navy);
+      for(let dx of [49,337]){
+        rect(dx,853,71,146,navy);rect(dx+3,856,65,141,sand);
+        rect(dx+10,867,21,48,navy);rect(dx+39,867,21,48,navy);
+        rect(dx+34,853,2,145,navy);
+      }
+      rect(0,931,485,8,red);
+      rect(0,961,485,8,sand);
+      rect(0,1005,480,9,navy);
+      c.restore();
+    }
+    for(let x=0;x<1100;x+=23)path(`M${x} 1090l-26 ${-32-Math.cos(x*3)*20}l44 34l7 -46l17 60Z`,'#186058');
+  } else if(t.id==='bloom'){
+    for(const [x,y,r,angle,color,center] of [[137,852,288,-.19,'#913359','#fcb240'],[882,659,277,.22,'#f34b26','#70254a'],[493,958,350,.25,'#fff4d6','#ea471c'],[1050,1080,225,-.1,'#6f2945','#fff4d6']]){
+      c.save();c.translate(x,y);c.rotate(angle);c.scale(r/320,r/320);
+      for(let i=0;i<9;i++){
+        c.rotate(Math.PI*2/9);path('M0 0C-70 -44 -176 -311 6 -296C170 -309 37 -24 0 0Z',color);
+      }
+      circle(0,0,81,center);c.restore();
+    }
+  } else {
+    for(const [x,y,r,col] of [[785,916,503,'#f55029'],[185,1031,403,'#ffefcb']]){
+      circle(x,y,r,'#1d1c1b');
+      c.lineWidth=2;c.strokeStyle='#514b42';
+      for(let i=.42;i<.98;i+=.028){c.beginPath();c.arc(x,y,i*r,0,Math.PI*2);c.stroke();}
+      circle(x,y,r*.365,col);circle(x,y,15,'#1d1c1b');
+      rect(x-r*.22,y-r*.17,r*.44,7,'#1d1c1b');rect(x-r*.16,y-r*.13,r*.32,5,'#1d1c1b');
+    }
+  }
+  c.restore();
+}
+function posterType(ctx,s,t,w,h){
+  const land=w/h>1.14,square=!land&&w/h>.86,m=Math.min(w,h);
+  const x=land?w*.05:w*.071;
+  const width=land?w*.50:w-2*x;
+  const top=land?h*.14:h*(square?.044:.061);
+  const y=land?h*.295:h*(square?.104:.145);
+  const bottom=land?h*.69:h*(square?.226:.345);
+  const family=fontFamily(t);
+  ctx.save();ctx.textBaseline='top';
+  ctx.fillStyle=t.accent;
+  ctx.font=`700 ${m*.032}px "Avenir Next","PingFang SC",sans-serif`;
+  ctx.fillText(s.eyebrow,x,top,width*(!land&&s.showBrand&&s.brand?.57:1));
+  const layout=layoutTitle(ctx,s.title,width,bottom-y,{baseSize:m*(land?.15:.151)*s.titleScale/100,minSize:m*.029,maxLines:land?3:4,font:family,weight:900,lineHeight:1.11});
+  ctx.font=`900 ${layout.size}px ${family}`;
+  ctx.fillStyle=t.fg;
+  layout.lines.forEach((line,i)=>ctx.fillText(line,x,y+i*layout.size*1.11,width));
+  const subSize=m*(land?.045:square?.032:.039);
+  ctx.font=`600 ${subSize}px ${family}`;
+  const sub=wrapLines(ctx,s.subtitle,width,2);
+  const sy=y+layout.height+m*(square?.019:.032);
+  sub.lines.forEach((line,i)=>ctx.fillText(line,x,sy+i*subSize*1.35,width));
+  if(s.showBrand&&s.brand){
+    ctx.font=`700 ${m*.03}px ${family}`;
+    if(land) ctx.fillText(s.brand,x,h*.91,width);
+    else {ctx.textAlign='right';ctx.fillText(s.brand,w-x,top,width*.38);}
+  }
+  ctx.restore();
+  return {width:w,height:h,titleOverflow:layout.overflow||sub.overflow,theme:t.id};
+}
+
+/** FreeCover pure rendering helpers. No runtime dependencies. */
+const PRESETS = Object.freeze([
+  {id:'xiaohongshu',label:'小红书',detail:'图文封面',w:1080,h:1440},
+  {id:'threads',label:'Threads',detail:'竖版帖子',w:1080,h:1350},
+  {id:'x',label:'X / Twitter',detail:'横版封面',w:1600,h:900},
+  {id:'wechat',label:'公众号',detail:'头图宽屏',w:900,h:383},
+  {id:'youtube',label:'YouTube',detail:'缩略图',w:1280,h:720},
+  {id:'instagram',label:'Instagram',detail:'方形帖子',w:1080,h:1080},
+  {id:'story',label:'Story',detail:'全屏竖版',w:1080,h:1920}
+]);
+const THEMES = Object.freeze([
+  ...prints,
+  {id:'forest',name:'森系杂志',bg:'#10281d',bg2:'#41644b',fg:'#f9f8f1',accent:'#c0e97e',surface:'#1b3a2a',font:'sans',align:'left',style:'editorial'},
+  {id:'cream',name:'暖白极简',bg:'#f9f5ed',bg2:'#e1e7dc',fg:'#153426',accent:'#8d5e42',surface:'#f0e5d7',font:'serif',align:'left',style:'paper'},
+  {id:'electric',name:'醒目黑黄',bg:'#17191e',bg2:'#303943',fg:'#ffffff',accent:'#d7fd52',surface:'#29312f',font:'sans',align:'left',style:'impact'},
+  {id:'rose',name:'柔粉编辑',bg:'#eecdc8',bg2:'#f2ddd5',fg:'#402b31',accent:'#a33452',surface:'#f7e8e3',font:'serif',align:'left',style:'paper'},
+  {id:'ocean',name:'深海科技',bg:'#071d34',bg2:'#164f78',fg:'#ffffff',accent:'#65dce3',surface:'#092b47',font:'sans',align:'left',style:'editorial'},
+  {id:'linen',name:'自然留白',bg:'#f2eee6',bg2:'#e9e4da',fg:'#1e2d28',accent:'#d56846',surface:'#e3e9df',font:'sans',align:'left',style:'minimal'}
+]);
+function clamp(n,min,max){return Math.min(max,Math.max(min,Number(n)||0));}
+function presetById(id){return PRESETS.find(p=>p.id===id)||PRESETS[0];}
+function themeById(id){return THEMES.find(t=>t.id===id)||THEMES[0];}
+function safeHex(value, fallback='#000000') {return /^#[0-9a-f]{6}$/i.test(value||'') ? value : fallback;}
+function cleanText(v,max=220){return String(v??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').slice(0,max);}
+function getDefaultState(){return {preset:'xiaohongshu',theme:'rail',...example('rail'),brand:'',showBrand:false,titleScale:100,photoZoom:100,photoX:0,photoY:0,overlay:63,photoData:null};}
+function normalizeState(raw={}){
+ const d=getDefaultState();const s={...d};
+ if(PRESETS.some(p=>p.id===raw.preset))s.preset=raw.preset;
+ if(THEMES.some(t=>t.id===raw.theme))s.theme=raw.theme;
+ for(const [key,max] of [['eyebrow',100],['title',220],['subtitle',160],['brand',90]])if(typeof raw[key]==='string')s[key]=cleanText(raw[key],max);
+ s.showBrand=raw.showBrand===true;
+ for(const [key,min,max] of [['titleScale',60,160],['photoZoom',100,220],['photoX',-1,1],['photoY',-1,1],['overlay',0,100]])if(raw[key]!=null && Number.isFinite(Number(raw[key])))s[key]=clamp(raw[key],min,max);
+ if(typeof raw.photoData==='string' && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(raw.photoData) && raw.photoData.length<26000000)s.photoData=raw.photoData;
+ return s;
+}
+function wrapLines(ctx,text,maxWidth,maxLines=6){
+ const lines=[];
+ for(const paragraph of String(text).split('\n')) {
+  if(paragraph===''){lines.push('');continue;}
+  let line='';
+  for(const char of Array.from(paragraph)){
+   if(ctx.measureText(line+char).width>maxWidth && line){
+    // Avoid orphaned Chinese/English closing punctuation at the start of a new line.
+    if(/[，。！？、：；,.!?;:）》」』】]/u.test(char) && ctx.measureText(line+char).width<=maxWidth*1.15){line+=char;}
+    else if(/[A-Za-z0-9]/.test(char)&&line.includes(' ')){
+      const last=line.lastIndexOf(' ');
+      lines.push(line.slice(0,last));line=line.slice(last+1)+char;
+    }else {lines.push(line);line=char.trimStart();}
+   } else line+=char;
+  }
+  if(line)lines.push(line);
+ }
+ return {lines:lines.slice(0,maxLines),overflow:lines.length>maxLines};
+}
+function layoutTitle(ctx,text,areaWidth,areaHeight,{baseSize=105,minSize=24,maxLines=5,font='sans-serif',weight=800,lineHeight=1.18}={}) {
+ let size=baseSize;
+ for(;size>=minSize;size-=2){
+  ctx.font=`${weight} ${size}px ${font}`;
+  const wrapped=wrapLines(ctx,text,areaWidth,maxLines);
+  const height=wrapped.lines.length*size*lineHeight;
+  if(!wrapped.overflow && height<=areaHeight)return {size,lines:wrapped.lines,height,overflow:false};
+ }
+ ctx.font=`${weight} ${minSize}px ${font}`;
+ const last=wrapLines(ctx,text,areaWidth,maxLines);
+ return {size:minSize,lines:last.lines,height:last.lines.length*minSize*lineHeight,overflow:last.overflow||last.lines.length*minSize*lineHeight>areaHeight};
+}
+function imageCover(image,w,h,zoom=1,focusX=0,focusY=0){
+ if(!image||!(image.naturalWidth||image.width)||!(image.naturalHeight||image.height))throw new Error('Invalid image');
+ const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
+ const scale=Math.max(w/iw,h/ih)*clamp(zoom,1,2.2);
+ const drawW=iw*scale,drawH=ih*scale;
+ const maxX=Math.max(0,(drawW-w)/2),maxY=Math.max(0,(drawH-h)/2);
+ return {x:(w-drawW)/2-clamp(focusX,-1,1)*maxX,y:(h-drawH)/2-clamp(focusY,-1,1)*maxY,w:drawW,h:drawH};
+}
+/** Translate a drag in output-image pixels into the focus coordinates.
+ * No movement is possible on an axis with no clipped image pixels.
+ */
+function dragImageFocus(image,w,h,zoom,focusX,focusY,dragX,dragY){
+ const placement=imageCover(image,w,h,zoom,focusX,focusY);
+ const clippedX=Math.max(0,placement.w-w),clippedY=Math.max(0,placement.h-h);
+ return {
+  x:clippedX<.01 ? 0 : clamp(focusX-(2*dragX/clippedX),-1,1),
+  y:clippedY<.01 ? 0 : clamp(focusY-(2*dragY/clippedY),-1,1)
+ };
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
+function fontFamily(theme){return theme.font==='serif'?'Georgia, "Songti SC", "Noto Serif CJK SC", serif':'-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif';}
+function drawCover(canvas,state,img=null){
+ const s=normalizeState(state),p=presetById(s.preset),t=themeById(s.theme);
+ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('Canvas unavailable');
+ const scale=canvas.hasAttribute('data-swatch')?Math.min(1,440/p.w):1;
+ const cw=Math.round(p.w*scale),ch=Math.round(p.h*scale);
+ if(canvas.width!==cw)canvas.width=cw;
+ if(canvas.height!==ch)canvas.height=ch;
+ ctx.setTransform(scale,0,0,scale,0,0);
+ const w=p.w,h=p.h,min=Math.min(w,h),wide=w/h>1.6;
+ if(t.style==='print'&&!img){
+   drawPrint(ctx,t,w,h);
+   return posterType(ctx,s,t,w,h);
+ }
+ ctx.save();ctx.clearRect(0,0,w,h);
+ const grad=ctx.createLinearGradient(0,0,w*.9,h);grad.addColorStop(0,t.bg);grad.addColorStop(1,t.bg2);ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ if(!img){
+  ctx.save();ctx.globalAlpha=t.style==='paper'?0.11:0.18;
+  const r=Math.max(w,h)*0.65;const grd=ctx.createRadialGradient(w*.82,h*.3,0,w*.82,h*.3,r);
+  grd.addColorStop(0,t.accent);grd.addColorStop(1,'transparent');ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle=t.accent;ctx.lineWidth=Math.max(1,min*.002);
+  ctx.beginPath();ctx.arc(w*.9,h*.78,w*.42,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(w*.9,h*.78,w*.33,0,Math.PI*2);ctx.stroke();ctx.restore();
+ } else {
+  const d=imageCover(img,w,h,s.photoZoom/100,s.photoX,s.photoY);ctx.drawImage(img,d.x,d.y,d.w,d.h);
+  const a=s.overlay/100;
+  const veil=ctx.createLinearGradient(0,0,wide?w:0,wide?0:h);
+  // Darken any uploaded photo so white title text stays legible for all themes.
+  const sh='rgba(5,15,12,';
+  veil.addColorStop(0,sh+(Math.min(.94,a+.2))+')');veil.addColorStop(1,sh+(a*.35)+')');ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
+ }
+ const margin=Math.max(36,Math.round(min*(wide?.069:.075)));const pad=margin;
+ let labelColor=t.accent,fg=t.fg;
+ if(img){fg='#ffffff';labelColor='#d9f2c7';}
+ let right=w-pad,left=pad,avail=right-left;
+ if(wide){avail=Math.min(avail,w*.8);}
+ if(t.style==='paper' && !img){
+  ctx.save();ctx.fillStyle=t.surface;roundRect(ctx,pad*.53,pad*.5,w-pad*1.06,h-pad,Math.max(20,min*.036));ctx.fill();ctx.restore();
+  left=pad*1.35;right=w-pad*1.35;avail=right-left;
+ }
+ if(t.style==='minimal'&&!img){
+  ctx.fillStyle=t.accent;ctx.fillRect(left,pad*.95,Math.min(80,w*.14),Math.max(5,min*.007));
+ }
+ const small=Math.max(17,min*(wide?.027:.024));
+ const body=Math.max(19,min*(wide?.039:.033));
+ const titleBase=Math.max(35,min*(wide?.095:.105))*(s.titleScale/100);
+ const isEmpty=(s.title||'').trim()==='';
+ const titleTop=wide?h*.28:h*.32;
+ const titleAreaHeight=wide?h*.49:h*.40;
+ const titleWidth=avail*(wide?.95:.96);
+ ctx.textBaseline='top';ctx.textAlign='left';
+ ctx.fillStyle=labelColor;ctx.font=`700 ${small}px ${fontFamily(t)}`;
+ if(s.eyebrow)ctx.fillText(s.eyebrow.toUpperCase(),left,wide?pad*.8:pad*1.28,avail);
+ ctx.fillStyle=fg;
+ if(img){ctx.shadowColor='rgba(0,0,0,.42)';ctx.shadowBlur=Math.max(5,min*.018);ctx.shadowOffsetY=Math.max(2,min*.004);}
+ const layout=layoutTitle(ctx,s.title,titleWidth,titleAreaHeight,{baseSize:titleBase,minSize:Math.max(24,min*.025),maxLines:wide?3:5,font:fontFamily(t),weight:800,lineHeight:1.19});
+ if(isEmpty)layout.lines=[];
+ ctx.font=`800 ${layout.size}px ${fontFamily(t)}`;
+ const top=titleTop+(wide?0:Math.max(0,(titleAreaHeight-layout.height)*.24));
+ let y=top;
+ for(const line of layout.lines){ctx.fillText(line,left,y,titleWidth);y+=layout.size*1.19;}
+ let clippedSubtitle=false;
+ if(s.subtitle){
+  ctx.font=`500 ${body}px ${fontFamily(t)}`;ctx.fillStyle=fg;ctx.globalAlpha=.83;
+  const sub=wrapLines(ctx,s.subtitle,titleWidth,wide?2:3);
+  clippedSubtitle=sub.overflow;
+  let sy=Math.min(y+Math.max(14,min*.04),h-pad*2.25);
+  for(const line of sub.lines){if(sy+body>h-pad*1.35){clippedSubtitle=true;break;}ctx.fillText(line,left,sy,titleWidth);sy+=body*1.52;}
+  ctx.globalAlpha=1;
+ }
+ ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ if(s.showBrand && s.brand){
+  const by=h-pad*1.1;
+  ctx.strokeStyle=fg;ctx.globalAlpha=.28;ctx.beginPath();ctx.moveTo(left,by-Math.max(14,min*.03));ctx.lineTo(right,by-Math.max(14,min*.03));ctx.stroke();ctx.globalAlpha=1;
+  ctx.font=`600 ${small*.89}px ${fontFamily(t)}`;ctx.fillStyle=fg;ctx.fillText(s.brand,left,by,avail*.7);
+  // User signature is optional. No FreeCover watermark is embedded in exports.
+ }
+ ctx.restore();return {width:p.w,height:p.h,titleOverflow:layout.overflow||clippedSubtitle,theme:t.id};
+}
+
+/**
+ * Immutable-state history. Large photoData strings are retained by reference,
+ * not re-encoded as JSON at each edit. Entries are shallow copies and the
+ * caller must replace, never mutate, state fields after recording them.
+ */
+
+const formats=document.getElementById('preset');
+const drawn=new WeakSet();
+const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    drawn.add(target);
+    observer.unobserve(target);
+    const theme=target.dataset.swatch;
+    drawCover(target,{theme,preset:formats.value,...example(theme)});
+  }
+},{rootMargin:'220px'}):null;
+function catalog(){
+  const preset=formats.value||'xiaohongshu';
+  formats.replaceChildren(...PRESETS.map(p=>new Option(tx(p.label,({xiaohongshu:'Xiaohongshu',wechat:'WeChat'})[p.id]||p.label)+'  ·  '+p.w+' × '+p.h,p.id)));
+  formats.value=preset;
+  const size=presetById(preset);
+  document.getElementById('gallerySize').textContent=size.w+' × '+size.h+' · PNG';
+  for(const canvas of document.querySelectorAll('[data-art]')){
+    const theme=canvas.dataset.art;
+    drawCover(canvas,{theme,preset,...example(theme)});
+    canvas.closest('a').href='editor.html?theme='+theme+'&preset='+preset;
+  }
+  // Swatches reuse the nine export layouts at thumbnail resolution.
+  for(const canvas of document.querySelectorAll('[data-swatch]')){
+    const theme=canvas.dataset.swatch;
+    const presetSize=presetById(preset);
+    canvas.style.aspectRatio=presetSize.w+'/'+presetSize.h;
+    if(!drawn.has(canvas)&&observer)observer.observe(canvas);
+    else drawCover(canvas,{theme,preset,...example(theme)});
+  }
+  for(const a of document.querySelectorAll('.classic')) {
+    const url=new URL(a.href);
+    url.searchParams.set('preset',preset);
+    a.href=url.href;
+  }
+}
+document.getElementById('works').addEventListener('focusin',event=>{
+  const link=event.target.closest('.poster');
+  if(link?.matches(':focus-visible')&&event.currentTarget.scrollWidth>event.currentTarget.clientWidth){
+    link.scrollIntoView({block:'nearest',inline:'start',behavior:'instant'});
+  }
+});
+formats.addEventListener('change',catalog);
+document.addEventListener('languagechanged',catalog);
+catalog();
+</script>
+</body></html>
