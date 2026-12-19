@@ -1,0 +1,65 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "FreeCover · 社媒封面工作台",
+    "identifier": "aipmandy.github.io/FreeCover"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:freecover:docs:llms",
+      "displayName": "FreeCover · llms.txt",
+      "type": "text/markdown",
+      "url": "https://aipmandy.github.io/FreeCover/llms.txt",
+      "description": "Curated index of FreeCover facts, features and limits."
+    },
+    {
+      "identifier": "urn:air:freecover:docs:llms-full",
+      "displayName": "FreeCover · llms-full.txt",
+      "type": "text/markdown",
+      "url": "https://aipmandy.github.io/FreeCover/llms-full.txt",
+      "description": "Full Markdown mirror of FreeCover."
+    },
+    {
+      "identifier": "urn:air:freecover:docs:agents",
+      "displayName": "FreeCover · AGENTS.md",
+      "type": "text/markdown",
+      "url": "https://aipmandy.github.io/FreeCover/AGENTS.md",
+      "description": "Agent guide for FreeCover: workflows, sizes, privacy and rules."
+    },
+    {
+      "identifier": "urn:air:freecover:web:home",
+      "displayName": "FreeCover homepage",
+      "type": "text/html",
+      "url": "https://aipmandy.github.io/FreeCover/",
+      "description": "Free social cover maker with 9 themes, 7 sizes and local PNG export."
+    },
+    {
+      "identifier": "urn:air:freecover:web:editor",
+      "displayName": "FreeCover editor",
+      "type": "text/html",
+      "url": "https://aipmandy.github.io/FreeCover/editor.html",
+      "description": "In-browser cover editor with editable projects and local PNG export."
+    },
+    {
+      "identifier": "urn:air:freecover:md:home",
+      "displayName": "FreeCover Markdown mirror",
+      "type": "text/markdown",
+      "url": "https://aipmandy.github.io/FreeCover/index.md",
+      "description": "Markdown mirror of the FreeCover homepage."
+    },
+    {
+      "identifier": "urn:air:freecover:md:editor",
+      "displayName": "FreeCover editor Markdown mirror",
+      "type": "text/markdown",
+      "url": "https://aipmandy.github.io/FreeCover/editor.md",
+      "description": "Markdown mirror of the FreeCover editor page."
+    },
+    {
+      "identifier": "urn:air:freecover:docs:sitemap",
+      "displayName": "FreeCover sitemap",
+      "type": "application/xml",
+      "url": "https://aipmandy.github.io/FreeCover/sitemap.xml",
+      "description": "Indexable FreeCover URLs."
+    }
+  ]
+}
