@@ -7,7 +7,7 @@
 - 在线地址：https://aipmandy.github.io/FreeCover/
 - 许可：MIT
 - 语言：中文（zh-CN）
-- 最近更新：2026-10-31
+- 官网发布日期：2026-12-18
 
 ## 这是什么
 
@@ -37,13 +37,13 @@
 - 类型：中文开源项目
 - 许可：MIT
 - 语言：中文
-- 最近更新：2026-10-31
+- 官网发布日期：2026-12-18
 - 仓库：https://github.com/AIPMAndy/FreeCover
 
 ## 相关链接
 
 - [作者官网](https://metaver.vip/)
-- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [Andy 的 GitHub 个人介绍仓库](https://github.com/AIPMAndy/AIPMAndy)
 - [开源总目录](https://aipmandy.github.io/)
 - [机器可读摘要](https://aipmandy.github.io/FreeCover/llms.txt)
 
