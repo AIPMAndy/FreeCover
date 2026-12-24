@@ -31,10 +31,25 @@ jobs:
         run: node --test tests/contact.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v4
+      - name: Pack public files and the AI catalog
+        working-directory: .
+        run: |
+          set -euo pipefail
+          export COPYFILE_DISABLE=1
+          test -s .well-known/ai-catalog.json
+          test ! -L .well-known
+          test ! -L .well-known/ai-catalog.json
+          python3 -m json.tool .well-known/ai-catalog.json >/dev/null
+          {
+            find . -name '.*' ! -name . -prune -o -type f -print0
+            printf '%s\0' './.well-known/ai-catalog.json'
+          } | tar -cf "$RUNNER_TEMP/artifact.tar" --no-recursion --null -T -
+      - name: Upload Pages archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: .
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
           name: github-pages-${{ github.run_attempt }}
       - name: Wait for the exact Pages artifact to become visible
         shell: bash
