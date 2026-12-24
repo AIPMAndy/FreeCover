@@ -41,8 +41,8 @@ jobs:
           test ! -L .well-known/ai-catalog.json
           python3 -m json.tool .well-known/ai-catalog.json >/dev/null
           {
-            find . -name '.*' ! -name . -prune -o -type f -print0
-            printf '%s\0' './.well-known/ai-catalog.json'
+            find . -name '.*' ! -name . -prune -o \( -type d -o -type f \) -print0
+            printf '%s\0' './.well-known' './.well-known/ai-catalog.json'
           } | tar -cf "$RUNNER_TEMP/artifact.tar" --no-recursion --null -T -
       - name: Upload Pages archive
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
