@@ -18,6 +18,7 @@
 (function () {
   "use strict";
 
+  if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl || location.hostname !== "aipmandy.github.io" || !location.pathname.startsWith("/FreeCover/")) return;
   var ENDPOINT = "https://metaver.vip/api/analytics/collect";
   var SESSION_KEY = "site_analytics_session";
   var PLAIN_TEXT = "text/plain;charset=UTF-8";
@@ -38,11 +39,26 @@
     }
   }
 
+  // Only transmit a fixed source category. No query, referrer URL, content or filename.
+  function source() {
+    try {
+      if (new URLSearchParams(location.search).has("utm_source")) return "utm:campaign";
+      if (!document.referrer) return;
+      const h = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./,"");
+      const known = ["google.com","google.cn","bing.com","baidu.com","duckduckgo.com","sogou.com",
+        "chatgpt.com","perplexity.ai","doubao.com","claude.ai","deepseek.com","gemini.google.com",
+        "weixin.qq.com","weibo.com","x.com","t.co","zhihu.com","xiaohongshu.com","douyin.com","linkedin.com","reddit.com",
+        "github.com","aipmandy.github.io","metaver.vip","lovexff.vip","qileme.top","a6no1.cn","k.a6no1.cn","game.a6no1.cn"];
+      const domain = known.find(d => h === d || h.endsWith("." + d));
+      return "https://" + (domain || "external.invalid");
+    } catch {}
+  }
   function currentPath() {
     return window.location.pathname || "/";
   }
 
   function send(payload) {
+    if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
     var body;
     try {
       body = JSON.stringify(payload);
@@ -83,61 +99,24 @@
       type: "PAGE_VIEW",
       path: path,
       sessionId: sessionId(),
-      referrer: document.referrer || undefined
+      referrer: source(), target: "aw:v1"
     });
   }
 
-  // SPA 路由：pushState/replaceState 不会触发任何原生事件，需要包装。
-  ["pushState", "replaceState"].forEach(function (name) {
-    var original = window.history && window.history[name];
-    if (typeof original !== "function") return;
-    window.history[name] = function () {
-      var result = original.apply(this, arguments);
-      trackPageView();
-      return result;
-    };
+  // Only fixed actions leave the editor. Do not capture labels, file links or project data.
+  let example = false;
+  document.addEventListener("freekit:step", function (e) {
+    const step = e.detail;
+    if (!step || step.product !== "FreeCover") return;
+    if (step.event === "demo") { example = true; return; }
+    if (example || !["export", "brief_copied", "consult_visit"].includes(step.event)) return;
+    send({type: "EVENT", path: currentPath(), sessionId: sessionId(), target: "aw:" + step.event});
   });
-  window.addEventListener("popstate", trackPageView);
-  window.addEventListener("hashchange", trackPageView);
-
-  document.addEventListener(
-    "click",
-    function (event) {
-      var node = event.target;
-      var element =
-        node && typeof node.closest === "function"
-          ? node.closest("a, button")
-          : null;
-      if (!element) return;
-
-      var target =
-        element.tagName === "A" && element.href
-          ? element.href
-          : element.getAttribute("data-analytics-target") ||
-            element.getAttribute("aria-label") ||
-            element.getAttribute("type") ||
-            "button";
-      var label = (
-        element.getAttribute("data-analytics-label") ||
-        element.getAttribute("aria-label") ||
-        element.getAttribute("title") ||
-        element.textContent ||
-        ""
-      )
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 128);
-
-      send({
-        type: "CLICK",
-        path: currentPath(),
-        target: String(target).slice(0, 512),
-        label: label || undefined,
-        sessionId: sessionId()
-      });
-    },
-    true
-  );
-
+  document.addEventListener("click", function (e) {
+    if (!e.isTrusted || example) return;
+    const el = e.target.closest?.("a[href], button");
+    if (!el) return;
+    send({type: "CLICK", path: currentPath(), sessionId: sessionId(), target: el.tagName === "A" ? "link" : "button"});
+  }, true);
   trackPageView();
 })();
