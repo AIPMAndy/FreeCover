@@ -1,0 +1,14 @@
+{
+  "format": "FreeCover",
+  "version": 1,
+  "design": {
+    "theme": "bloom",
+    "preset": "youtube",
+    "eyebrow": "SAMPLE / 01",
+    "title": "Coastal notes",
+    "subtitle": "A walk by the sea",
+    "brand": "",
+    "showBrand": false,
+    "photoData": null
+  }
+}

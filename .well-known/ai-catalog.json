@@ -17,7 +17,7 @@
       "displayName": "FreeCover · llms-full.txt",
       "type": "text/markdown",
       "url": "https://aipmandy.github.io/FreeCover/llms-full.txt",
-      "description": "Full Markdown mirror of FreeCover."
+      "description": "Task guides, examples, constraints and questions for FreeCover."
     },
     {
       "identifier": "urn:air:freecover:docs:agents",
@@ -60,6 +60,27 @@
       "type": "application/xml",
       "url": "https://aipmandy.github.io/FreeCover/sitemap.xml",
       "description": "Indexable FreeCover URLs."
+    },
+    {
+      "identifier": "urn:air:freecover:examples:task",
+      "displayName": "FreeCover · local task",
+      "url": "https://aipmandy.github.io/FreeCover/examples/task.json",
+      "type": "application/json",
+      "description": "Browser steps, a synthetic file, expected result, limits and recovery. Static data only."
+    },
+    {
+      "identifier": "urn:air:freecover:examples:input",
+      "displayName": "FreeCover · synthetic sample",
+      "url": "https://aipmandy.github.io/FreeCover/examples/cover.json",
+      "type": "application/json",
+      "description": "No personal photos. Open the project and check the Bloom theme and YouTube preset."
+    },
+    {
+      "identifier": "urn:air:freecover:examples:output",
+      "type": "image/png",
+      "displayName": "FreeCover · example result",
+      "url": "https://aipmandy.github.io/FreeCover/examples/cover.png",
+      "description": "Reference export of the downloadable synthetic file. Dimensions: 1280 × 720 px."
     }
   ]
 }

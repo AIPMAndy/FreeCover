@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "product": "FreeCover",
+  "kind": "browser-example",
+  "instructions": {
+    "zh-CN": "打开花期示例，把标题改成「海边来信」，检查排版后导出 PNG。也可以用「打开设计稿」读取下方示例 JSON。",
+    "en": "Open the Bloom example, type “Coastal notes” in the title, check the layout and save the PNG. Alternatively, load the sample JSON via Open project."
+  },
+  "requires": [
+    "browser",
+    "JavaScript",
+    "Canvas"
+  ],
+  "loginRequired": false,
+  "fileUpload": false,
+  "processing": "local browser",
+  "automaticExport": false,
+  "demo": {
+    "url": "https://aipmandy.github.io/FreeCover/editor.html?theme=bloom&preset=youtube#try=template",
+    "controls": [
+      "#acceptRecipe",
+      "#titleInput",
+      "#exportBtn"
+    ],
+    "result": {
+      "format": "PNG",
+      "width": 1280,
+      "height": 720
+    },
+    "settings": {
+      "theme": "bloom",
+      "preset": "youtube",
+      "title": "Coastal notes"
+    }
+  },
+  "localFile": {
+    "url": "https://aipmandy.github.io/FreeCover/examples/cover.json",
+    "mimeType": "application/json",
+    "synthetic": true,
+    "sha256": "05ac4f7b241b414d8d6c3b0f940a132b65305de5e9ebe986dae6884c3b4456d1",
+    "instructions": {
+      "zh-CN": "打开设计稿，检查「花期」主题和 YouTube 尺寸。",
+      "en": "Open the project and check the Bloom theme and YouTube preset."
+    },
+    "entry": "https://aipmandy.github.io/FreeCover/editor.html",
+    "controls": [
+      "#projectInput",
+      "#exportBtn"
+    ],
+    "settings": {
+      "theme": "bloom",
+      "preset": "youtube",
+      "title": "Coastal notes"
+    },
+    "expected": {
+      "format": "PNG",
+      "width": 1280,
+      "height": 720
+    },
+    "reference": {
+      "url": "https://aipmandy.github.io/FreeCover/examples/cover.png",
+      "sha256": "6c08d511637580bddf49de7890562f32242b008519d068493282cfd4249238fb",
+      "bytes": 57809,
+      "note": "Compare appearance, format and dimensions. Encoders, fonts and manual positioning can change bytes."
+    }
+  },
+  "limits": {
+    "zh-CN": "9 款主题，7 种尺寸。可选 JPG、PNG 或 WebP 照片，单张最多 15 MB。自己的 JSON 设计稿可能包含原图，分享前请改用 PNG。",
+    "en": "Choose from 9 themes and 7 sizes. Optional JPG, PNG or WebP photos are limited to 15 MB. A project JSON can contain the original image. Share the PNG instead."
+  },
+  "onError": {
+    "zh-CN": "文字超出版面时缩短主标题或副标题，再导出。项目文件打不开时，请检查是否为 FreeCover 第 1 版设计稿。",
+    "en": "If text overflows, shorten the title or subtitle and export again. If a project fails to open, check that it is a version 1 FreeCover JSON file."
+  },
+  "next": "Stop after inspecting the preview. Download only if requested. Do not send, publish or attach user files or project data.",
+  "guide": "https://aipmandy.github.io/FreeCover/index.md",
+  "source": "https://github.com/AIPMAndy/FreeCover/blob/b712512aaae612e1976eccaddd61a81b1f372f5f/editor.html"
+}

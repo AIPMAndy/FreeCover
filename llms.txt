@@ -6,39 +6,31 @@
 - 开源仓库：https://github.com/AIPMAndy/FreeCover
 - 在线地址：https://aipmandy.github.io/FreeCover/
 - 许可：MIT
-- 语言：中文（zh-CN）
+- 语言：中文（zh-CN）、英语（en）
 - 官网发布日期：2026-12-18
 
-## 这是什么
+## 无需照片的本机示例 / Local example
 
-免费开源的社媒封面制作工具 · 无需注册 · 无水印 · 照片不出浏览器
-为中文内容创作者设计的浏览器封面编辑器，直接制作小红书、Threads、X、YouTube、公众号等平台的封面。
+[示例结果 / Reference output](https://aipmandy.github.io/FreeCover/examples/cover.png) · 1280 × 720 px PNG
 
-## 主要页面
+在 FreeCover 选「花期」和 YouTube 尺寸，改标题即可导出 1280 × 720 的 PNG。背景图可留空，导出不加工具水印。
 
-- [FreeCover 在线封面编辑器 · 免费制作小红书 / 公众号 / X 封面](https://aipmandy.github.io/FreeCover/editor.html)
-- [FreeCover — 免费在线封面制作工具 | 小红书封面、公众号封面、X 封面一键出图](https://aipmandy.github.io/FreeCover/)
+Choose Bloom and the YouTube preset in FreeCover, edit the title and export a 1280 × 720 PNG. A background photo is optional. FreeCover adds no watermark.
 
-## 内容目录
+- [打开内置示例 / Open demo](https://aipmandy.github.io/FreeCover/editor.html?theme=bloom&preset=youtube#try=template)
+- [静态任务 / Task JSON](https://aipmandy.github.io/FreeCover/examples/task.json) · [合成文件 / Sample](https://aipmandy.github.io/FreeCover/examples/cover.json)
+- [说明 / Guide](https://aipmandy.github.io/FreeCover/index.md) · [Agent](https://aipmandy.github.io/FreeCover/AGENTS.md) · [Catalog](https://aipmandy.github.io/FreeCover/.well-known/ai-catalog.json) · [Full text](https://aipmandy.github.io/FreeCover/llms-full.txt)
+- [编辑器 / Editor](https://aipmandy.github.io/FreeCover/editor.html) · [设计稿 / Projects](https://aipmandy.github.io/FreeCover/editor.md)
 
-- 效果预览
-- 功能
-- 快速开始
-- 本地优先与安全
-- 技术栈
-- 发布方式
-- 联系开发者
-- 贡献与许可
-- 作者
+## 输入与限制 / Limits
 
-## 关键事实
+9 款主题，7 种尺寸。可选 JPG、PNG 或 WebP 照片，单张最多 15 MB。自己的 JSON 设计稿可能包含原图，分享前请改用 PNG。
 
-- 名称：FreeCover
-- 类型：中文开源项目
-- 许可：MIT
-- 语言：中文
-- 官网发布日期：2026-12-18
-- 仓库：https://github.com/AIPMAndy/FreeCover
+Choose from 9 themes and 7 sizes. Optional JPG, PNG or WebP photos are limited to 15 MB. A project JSON can contain the original image. Share the PNG instead.
+
+文字超出版面时缩短主标题或副标题，再导出。项目文件打不开时，请检查是否为 FreeCover 第 1 版设计稿。
+
+If text overflows, shorten the title or subtitle and export again. If a project fails to open, check that it is a version 1 FreeCover JSON file.
 
 ## 相关链接
 
@@ -46,10 +38,4 @@
 - [Andy 的 GitHub 个人介绍仓库](https://github.com/AIPMAndy/AIPMAndy)
 - [开源总目录](https://aipmandy.github.io/)
 - [机器可读摘要](https://aipmandy.github.io/FreeCover/llms.txt)
-
-## Discovery / Agent resources
-- AI Catalog: https://aipmandy.github.io/FreeCover/.well-known/ai-catalog.json
-- AGENTS.md: https://aipmandy.github.io/FreeCover/AGENTS.md
-- llms-full.txt: https://aipmandy.github.io/FreeCover/llms-full.txt
-- Markdown mirrors: https://aipmandy.github.io/FreeCover/index.md · https://aipmandy.github.io/FreeCover/editor.md
-- Sitemap: https://aipmandy.github.io/FreeCover/sitemap.xml
+- [Sitemap](https://aipmandy.github.io/FreeCover/sitemap.xml)
