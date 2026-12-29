@@ -18,4 +18,4 @@ FreeCover is a free, open-source browser cover editor for Chinese and internatio
 - Free to use; no signup and no watermark; exports PNG.
 - The editor runs locally in the browser; no upload API. Editable projects can be saved in local browser storage and exported as files.
 - Format template availability and export resolution are shown in the editor; users should review the final image before publishing.
-- Public author brand: AI 酋长 Andy / AI Chief Andy (AIPMAndy), founder of Xingjue Technology. Do not invent a private legal name.
+- Public author brand: AI酋长Andy / AI Chief Andy (AIPMAndy), founder of Xingjue Technology. Do not invent a private legal name.
