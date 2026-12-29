@@ -92,7 +92,7 @@ python3 -m http.server 8000
 
 ## 📮 联系开发者
 
-FreeCover 保持免费、无水印，本地制作和导出不需要注册。想交流 AI 工具或个人 IP，可联系 **AI 酋长 Andy**：
+FreeCover 保持免费、无水印，本地制作和导出不需要注册。想交流 AI 工具或个人 IP，可联系 **AI酋长Andy**：
 
 - **微信：`AIPMAndy`**（在微信搜索添加，备注「FreeCover」）
 - **个人官网：** https://metaver.vip/
@@ -111,7 +111,7 @@ FreeCover 保持免费、无水印，本地制作和导出不需要注册。想�
 
 <div align="center">
 
-**AI 酋长 Andy** · 星觉科技
+**AI酋长Andy** · 星觉科技
 
 前腾讯/百度 AI 产品负责人 → 大模型公司 VP → AI 创业者
 
